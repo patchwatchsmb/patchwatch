@@ -401,7 +401,7 @@
         </p>
         <h1>November 2026 Security Updates</h1>
         <p class="tagline">What Microsoft and Adobe actually released on November 10, the handful of fixes that matter, and what the updates are known to break.</p>
-        <p class="updated">Brief published November 10, 2026 · Breakage watch updated November 28, 2026</p>
+        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 2, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">1,094</span>
@@ -682,6 +682,18 @@
         </article>
 
         <article class="brief-card status-open">
+          <h3>November updates can leave Autodesk Desktop Connector files unreadable</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page.</p>
+          <p class="do"><strong>What to do:</strong> do not replace the cloud file with the suspect download, and check that the intended app can actually open the downloaded revision before handing the file on. Autodesk suggests right-clicking the affected file in File Explorer, choosing Free Up Space, and reopening it to download a fresh copy. For enterprise devices, Microsoft has a mitigation available through Microsoft Support for Business: open a case through Engage Center for Windows SDK for Windows 11, System Services Development, Cloud Filter API, and request the workaround from internal KB5138279. No public fix yet.</p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>October preview can break Windows Firewall policy export (Event ID 2042 at boot)</h3>
+          <p><strong>Affects:</strong> Windows 11 26H2 after the October 28 preview KB5127936, and also seen after the November 10 cumulative KB5132061, which incorporated the preview changes for 25H2 and 26H2. At startup, Event Viewer logs a Windows Firewall with Advanced Security error, Event ID 2042, a configuration read failure with SettingType 18 and error 0x80070005 (Access denied). The firewall keeps protecting the PC, and configuring or deploying rules still works, but exporting a firewall policy through Group Policy can fail, which breaks backups and reuse of rules across devices. Microsoft confirmed the issue (alert WI1575989, reported by The Register on December 2) and says a fix is planned for a future Windows update, with no date given.</p>
+          <p class="do"><strong>What to do:</strong> do not treat the boot error as a security outage. Check Windows Security, Firewall and network protection, to confirm the profiles are in their expected state. Before changing firewall rules, confirm the policy export or backup step actually completed, since a successful rule deployment does not prove you have a transferable copy. No fix yet; watch for a future Windows update.</p>
+        </article>
+
+        <article class="brief-card status-open">
           <h3>October updates can break office Wi-Fi and wired network logins</h3>
           <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after KB5127648. The October update turned on a stricter sign in rule (NTLMv1 enforcement). Networks that log users in with the older MS-CHAPv2 method, common for office Wi-Fi, can start refusing connections. Home Wi-Fi with a plain password is not affected. Microsoft confirms the change is intentional hardening, so no fix is coming.</p>
           <p class="do"><strong>What to do:</strong> if office Wi-Fi breaks after the October update, your IT provider can roll the setting back to audit mode, or better, move the network to certificate based sign in (EAP-TLS).</p>
@@ -711,7 +723,7 @@
           <p class="do"><strong>What to do:</strong> install the November update. No workaround needed after that.</p>
         </article>
 
-        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has thirteen confirmed breakage issues above.</p>
+        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has fifteen confirmed breakage issues above.</p>
       </section>
 
       <section aria-labelledby="know-h">
@@ -731,7 +743,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · Zero Day Initiative, The November 2026 Security Update Review · Adobe security bulletins</p>
-        <p>Prepared November 10, 2026; breakage watch updated November 28, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Prepared November 10, 2026; breakage watch updated December 2, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
