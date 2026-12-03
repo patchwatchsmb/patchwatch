@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 1, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 3, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">38</span>
+            <span class="num">39</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,13 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>A public exploit now lets anyone take over an unpatched vBulletin forum with no login</h3>
+          <p>Security researcher Duarte Santos published a working exploit on December 1 for a critical flaw in vBulletin, the forum software, tracked as CVE-2026-137330 and called vBulletin2Shell. A visitor with no account can send a single request to a self-hosted forum and run any operating system command the visitor chooses, because the flaw lets untrusted input reach the code that rebuilds saved objects. The command runs as the web server user, who can read the forum's configuration file and reach its database, including private messages, email addresses and password hashes. VulnCheck rates the flaw 9.3 out of 10 under CVSS version 4.0 and 9.8 under version 3.1. vBulletin fixed it on November 19 in Patch Level 1 updates for versions 6.2.2, 6.2.3 and 6.2.4, and told sites on older releases to upgrade to 6.2.4 Patch Level 1. The hosted vBulletin Cloud service is already patched. No attacks using the flaw have been confirmed yet, and it is not in CISA's actively exploited list.</p>
+          <p class="do"><strong>Why it matters:</strong> small businesses run community and support forums on vBulletin, and this flaw turns an ordinary forum visitor into a server administrator with no password. If your shop runs a self-hosted vBulletin forum, install the Patch Level 1 update for your 6.2.x branch, or upgrade to 6.2.4 Patch Level 1, right away. If you cannot patch today, block POST requests to /ajax/render/contententry_editor at your firewall or reverse proxy, and check the forum for unfamiliar admin accounts.</p>
+          <p>Sources: <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html">The Hacker News</a> · <a href="https://securityaffairs.com/204603/hacking/critical-vbulletin-flaw-allows-remote-code-execution-without-login.html">Security Affairs</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Attackers are exploiting a critical WP Rocket flaw to take over WordPress sites</h3>
@@ -756,7 +763,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 1, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 3, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
