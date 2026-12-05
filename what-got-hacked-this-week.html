@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 4, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 5, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">40</span>
+            <span class="num">41</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,13 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Attackers are exploiting two critical flaws in the backup console many MSPs use to protect small businesses</h3>
+          <p>Canada's Centre for Cyber Security warned on December 2 that attackers are exploiting two critical flaws in Veeam Service Provider Console, the Windows console managed service providers use to run backups for many customers from one place. Chained together, the flaws let an attacker with no login impersonate a managed backup agent, steal that agent's credentials, and write files on the management server, which can lead to running code on the console itself. The flaws are CVE-2026-58073, scored CVSS 9.5, and CVE-2026-58072, scored CVSS 9.0. Veeam fixed both in version 9.3.0.35057, released in August 2026, and consoles on 9.2.1.33875 or earlier are affected. The flaws were added to the European Union's exploited-vulnerabilities list on November 23, but they are not in CISA's list as of December 5. No attacker has been named, and no victim count has been published.</p>
+          <p class="do"><strong>Why it matters:</strong> backups are the last line of defense when ransomware hits, and this console holds the backups for every customer an MSP manages. A takeover here can expose every tenant's backup data and let an attacker delete restore points before an attack. The upgrade alone does not revoke agent certificates issued before it, so a patched console should also check for certificates it does not recognize. If your shop's backups run through an MSP, ask them whether their Veeam Service Provider Console is on version 9.3.0.35057 or later. If your shop runs the console itself, upgrade now and check the console logs for certificate failures followed by a new agent certificate, which is the sign of the impersonation step.</p>
+          <p>Sources: <a href="http://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">The Hacker News</a> · <a href="https://www.veeam.com/kb4893">Veeam advisory KB4893</a> · <a href="https://www.n-able.com/blog/reported-exploitation-of-unpatched-veeam-service-provider-console-servers-heres-what-to-know">N-able</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>DoorDash says AI tools helped attackers break in and steal customer contact details</h3>
@@ -584,6 +591,7 @@
         <article class="brief-card status-open">
           <h3>Attackers exploited a Microsoft Azure flaw to steal customers' API credentials</h3>
           <p>Microsoft is warning customers that attackers exploited a flaw in Azure API Management, the service that publishes and guards APIs, and used it to steal credentials stored in customer instances. The flaw affected the Classic tiers (Developer, Basic, Standard and Premium) that were not configured to Microsoft's recommended security settings. Attackers could reach secrets stored as Named Values, client secrets for identity and OpenID Connect providers, subscription keys and tokens used to call management APIs. Microsoft found the flaw on November 18 and closed the access path on November 19, and says the newer APIM v2 tiers were not affected. Norway's National Security Authority linked the flaw to attacks on energy companies Equinor and Skagerak Energi, and says organizations in other countries and sectors were hit too. Microsoft's fix stops further access, but it does not invalidate credentials that were already stolen.</p>
+          <p>Update, December 4: CISA has added the flaw to its Known Exploited Vulnerabilities catalog as CVE-2026-139934, scored CVSS 9.8, with a federal remediation deadline of December 7. Microsoft fixed the platform side on November 19, but that does not cancel secrets that may already have been taken.</p>
           <p class="do"><strong>Why it matters:</strong> small dev shops and businesses that run APIs on Azure often store keys and secrets in API Management, and a stolen key can open the backend systems behind the API. If your shop uses Azure API Management Classic, rotate every secret stored in it, plus the downstream credentials those secrets unlock, and check logs for unusual management activity since mid-November.</p>
           <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/">BleepingComputer</a> · <a href="https://www.networkworld.com/article/4252523/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns-2.html">Network World</a></p>
         </article>
@@ -736,8 +744,9 @@
           <h3>A new N-central zero-day was exploited within hours, hitting 21 servers, most already fully patched</h3>
           <p>A researcher published a proof of concept early on November 12 for a new N-central exploit chain, and attackers used it within hours to compromise at least 21 production N-central servers and plant Monero miners on them. 19 of the 21 were already running the latest Hotfix 2, so patching alone does not stop it. The attack needs the Legacy API enabled and exposed to the internet, and there was no fix released as of November 13.</p>
           <p>Update, November 17: N-able released Hotfix 3 on November 16, a critical update that permanently blocks the Legacy API and patches 17 more flaws. Hosted servers are already updated. On-premises customers should install Hotfix 3 now and upgrade all Agents and Probes.</p>
+          <p>Update, December 4: security firm Huntback reported that attack attempts against its decoy N-central servers continued through December 2, and that a November 24 attempt tried to deliver a remote-control implant instead of a miner. The first operator's public mining pool listed no N-central servers by December 4. N-able released Hotfix 4, build 2026.4.1.40, on November 21, which includes Hotfix 3's permanent block of the Legacy API.</p>
           <p class="do"><strong>Why it matters:</strong> lots of small shops are managed through an MSP that runs N-central, so a hit on the MSP server is a hit on the management platform itself. If your shop uses an MSP, ask them whether the Legacy API is disabled on any internet-facing N-central server.</p>
-          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/">BleepingComputer</a> · <a href="https://socradar.io/blog/4everable2shell-at-a-glance/">SOCRadar</a> · <a href="https://www.securityweek.com/n-able-kills-legacy-apis-patches-17-n-central-zero-days/">SecurityWeek</a></p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/">BleepingComputer</a> · <a href="https://socradar.io/blog/4everable2shell-at-a-glance/">SOCRadar</a> · <a href="https://www.securityweek.com/n-able-kills-legacy-apis-patches-17-n-central-zero-days/">SecurityWeek</a> · <a href="https://cybersecuritynews.com/4everable2shell-flaw/">Cyber Security News</a></p>
         </article>
 
 <article class="brief-card">
@@ -770,7 +779,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 4, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 5, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
