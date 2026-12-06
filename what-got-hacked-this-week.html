@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 5, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 6, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">41</span>
+            <span class="num">44</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,27 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Mixpanel says attackers broke in through a flaw in open-source software it uses</h3>
+          <p>Analytics platform Mixpanel disclosed on December 4 that attackers exploited a vulnerability in third-party, open-source software used by its web application and got unauthorized access to its systems. The incident began earlier that week and affected a subset of customers. Mixpanel says it patched the flaw, blocked the attackers' access, signed out all users, rotated internal credentials, revoked access for third-party apps connected through OAuth, and purged cached content so exposed data would no longer be reachable. It also changed its export and query APIs so they now accept service accounts only, not project API secrets. Mixpanel has not said which software was vulnerable, how many customers were affected, or what data was accessed, and it has directly notified the customers it found were affected. It warns customers to watch for phishing emails asking for passwords or payments, and says it never asks for passwords. This is Mixpanel's second breach in just over a year; the November 2025 breach came from an SMS phishing attack.</p>
+          <p class="do"><strong>Why it matters:</strong> Mixpanel is the product analytics service a lot of small businesses use to see what their website and app users do, so a breach there can put customer behavior data and the API keys that feed it in attackers' hands. If your shop uses Mixpanel, check the email Mixpanel sent about your account, switch any export or query scripts to service accounts since project API secrets no longer work there, and treat any message asking for a Mixpanel password or payment as phishing.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/">BleepingComputer</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>G.SKILL's own website was handing out a Windows backdoor instead of its RGB software</h3>
+          <p>BleepingComputer reported on December 4 that download links on G.SKILL's official website had been changed to point at an outside domain, gskill.cfd, which was registered on December 1. The altered links served ZIP files holding an unsigned MSI installer posing as G.SKILL's Trident Z Lighting Control software and other utilities, including Ripjaws RGB keyboard drivers. The installer drops a legitimately signed program, Twake Desktop, whose internal JavaScript was replaced with malicious code, so the backdoor runs behind a trusted signature. Once installed, it adds itself to Windows startup, contacts a command server about every three minutes, and can run commands and download more malware. An archived copy of the download page from November 23 still shows the files hosted on G.SKILL's own domain, so the swap happened after that. G.SKILL has not responded to BleepingComputer, and it is not known when the site was compromised or how many people downloaded the files. G.SKILL has since removed the software download links from the affected product pages.</p>
+          <p class="do"><strong>Why it matters:</strong> small businesses run Windows PCs, and this attack came through a hardware maker's official download page, the same pattern as the Q-Dir and DesktopOK compromise in November. If anyone on your team downloaded G.SKILL software recently, do not install it. Treat any PC that ran one of the altered installers as compromised: disconnect it, change passwords from a clean device, and reinstall Windows.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/">BleepingComputer</a> · <a href="https://www.notebookcheck.net/G-SKILL-website-hacked-to-push-malware-in-RGB-downloads.1469301.0.html">Notebookcheck</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Phishing campaign planted rogue devices in Microsoft 365 accounts at 305 organizations, and a password reset does not remove them</h3>
+          <p>Huntress reported on December 3 that an active device code phishing campaign registered 468 attacker-controlled Windows devices in the Microsoft Entra ID tenants of 305 organizations during November 2026, tied to 326 user identities. The lure poses as a document protected by Adobe, such as a non-disclosure agreement, and tricks the victim into typing a sign-in code on Microsoft's real sign-in page, completing authentication including multi-factor authentication. The attacker then uses the stolen token to register their own Windows device in the victim's tenant, which holds a Primary Refresh Token that survives a password reset. Most rogue devices are named MH- followed by 16 uppercase hexadecimal characters and report Windows build 10.0.19041.928, the default in the open-source ROADtools toolkit. Huntress believes the goal is data theft from OneDrive, SharePoint and Exchange, and the campaign is still active.</p>
+          <p class="do"><strong>Why it matters:</strong> almost every small business runs on Microsoft 365, and this attack turns one phished sign-in into a permanent foothold that a password reset does not close. Check Entra ID for devices named MH- plus 16 hex characters or any device your team does not recognize. If you find one, delete the device first, then revoke the user's sessions and reset their credentials, in that order. Turn off device code sign-in if your shop does not need it, and limit which users can join devices.</p>
+          <p>Sources: <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations">Huntress</a> · <a href="https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/">Help Net Security</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Attackers are exploiting two critical flaws in the backup console many MSPs use to protect small businesses</h3>
@@ -615,7 +636,8 @@
           <h3>Hackers used GL.iNet's cloud service to plant malware on routers and remote-control KVM devices</h3>
           <p>GL.iNet confirmed on November 20 that hackers exploited a flaw in its GoodCloud cloud remote management service to install custom malware on some customers' routers and KVM devices. GoodCloud lets owners manage routers remotely and control computers plugged into GL.iNet KVM devices, so an infected KVM can reach the computer attached to it. The malware includes root-level reverse shells that call back to attacker servers, plus a script that disguises itself as a system process, installs SSH keys for remote access, and survives reboots. GL.iNet says it fixed the cloud flaw and blocked the attack path on November 20, so no new devices can be infected that way, but the fix does not clean devices that are already infected. Owners must install the new security firmware for their exact model, even if the device looks clean, and check any computer attached to an infected KVM. GL.iNet has not said how many devices were hit or how the attackers got into its cloud service.</p>
           <p class="do"><strong>Why it matters:</strong> GL.iNet travel routers are popular with remote workers and small shops that need a portable office network, and its KVM devices sit between an admin and the computers they manage. If your shop runs a GL.iNet router with GoodCloud turned on, or a GL.iNet KVM, install the security firmware now and check the device for a process disguised as crond -i /tmp/.log.</p>
-          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html">The Hacker News</a> · <a href="https://forum.gl-inet.com/t/2026-11-20-gl-inet-security-notice-goodcloud-kvm-routers/73056">GL.iNet security notice</a></p>
+          <p>Update, December 4: GL.iNet now says the root-level reverse shells to 170.39.226.219 that researchers found on customer routers on November 20 and 21 were its own incident response, not the attackers'. The company says it used those connections, including port 5088 for device repair, to investigate and fix affected devices, and it apologized for not saying so sooner. GL.iNet also confirmed the attackers got in through a permission configuration error in GoodCloud's messaging service, which it fixed on November 20. Researchers at RemoteToHome Consulting dispute GL.iNet's account of the reverse shells, saying the company used the same command injection flaw the attackers used. The malware planted on infected devices is still real, and the firmware update still does not clean a device that is already infected, so the recovery steps above still apply.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html">The Hacker News</a> · <a href="https://forum.gl-inet.com/t/2026-11-20-gl-inet-security-notice-goodcloud-kvm-routers/73056">GL.iNet security notice</a> · <a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/">BleepingComputer (December 4 update)</a></p>
         </article>
 
         <article class="brief-card status-open">
@@ -779,7 +801,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 5, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 6, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
