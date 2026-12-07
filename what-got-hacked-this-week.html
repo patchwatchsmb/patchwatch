@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 6, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 7, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">44</span>
+            <span class="num">46</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,20 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Attackers are exploiting a zero-day in on-premises Exchange webmail, and there is no patch yet</h3>
+          <p>Microsoft disclosed on December 6 that attackers are exploiting a critical flaw in Outlook Web Access, the webmail interface of on-premises Exchange Server, tracked as CVE-2026-145693 and rated 9.3 out of 10. A specially crafted email can run malicious JavaScript in the browser of anyone who opens it in Outlook Web Access, once certain interaction conditions are met. The flaw affects all update levels of Exchange Server Subscription Edition; Exchange Online is not affected. Microsoft says exploitation has been detected but has not said who is behind the attacks or how many servers were hit. There is no security update yet. The emergency mitigation is the same one Microsoft used for a similar flaw in May, CVE-2026-42897: servers that still have that mitigation in place are already protected, and servers on the June 2026 update or later get it automatically through the Exchange Emergency Mitigation Service. The catch is that Microsoft told administrators to remove that same mitigation in July, so any server where it was blocked will not get it back automatically. Exchange 2016 and 2019 are also vulnerable but are out of support and will never be patched.</p>
+          <p class="do"><strong>Why it matters:</strong> many small businesses still run their own Exchange server for email, and this flaw turns an ordinary email into code running inside an employee's webmail session, which can then be used to steal a session or spread further. If your shop runs on-premises Exchange, check that the emergency mitigation is applied, and do not assume it is: if your team blocked it after July, it will not come back on its own. If you are still on Exchange 2016 or 2019, plan the move off those versions now, since no patch is coming for them.</p>
+          <p>Sources: <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588">Microsoft Tech Community</a> · <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/">BleepingComputer</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Retirement plan provider Principal took all its systems offline after a cyberattack</h3>
+          <p>Principal Financial Group confirmed on December 6 that it found suspicious activity in its technology environment late on December 2 and took all of its systems offline as a protective measure. The outage knocked out its website, online customer portals, mobile app, and call centers for several days, leaving customers unable to reach their accounts. Principal provides retirement plans, insurance, and investment management services to about 83 million customers worldwide. The company says it has mitigated the suspicious activity and is bringing systems back online, and that its investigation has not found any impact to customer data or customer accounts so far. It has not said what kind of attack it was, how attackers got in, or whether any data was stolen.</p>
+          <p class="do"><strong>Why it matters:</strong> Principal administers 401(k) and other retirement plans for employers, including small businesses, so an outage there can leave a whole workforce unable to check or change retirement savings for days. If your shop's retirement plan runs through Principal, tell employees the outage is a security incident, not a website glitch, and have them watch for phishing that pretends to be Principal while accounts are hard to reach.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/">BleepingComputer</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Mixpanel says attackers broke in through a flaw in open-source software it uses</h3>
@@ -801,7 +815,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 6, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 7, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
