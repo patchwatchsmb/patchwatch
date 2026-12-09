@@ -401,7 +401,7 @@
         </p>
         <h1>November 2026 Security Updates</h1>
         <p class="tagline">What Microsoft and Adobe actually released on November 10, the handful of fixes that matter, and what the updates are known to break.</p>
-        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 3, 2026</p>
+        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 9, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">1,094</span>
@@ -625,16 +625,18 @@
           <p class="do"><strong>What to do:</strong> install the matching November 13 out-of-band update on the master image, shut it down, take a new snapshot, and update the machine catalog, then confirm the catalog update completes without the rearm warning. Until then, keep using a pre-November snapshot. Pull the fix from the Microsoft Update Catalog, it does not sync to WSUS or Configuration Manager.</p>
         </article>
 
-        <article class="brief-card status-open">
-          <h3>SQL Server linked server connections may stay open</h3>
+        <article class="brief-card status-fix">
+          <h3>SQL Server linked server connections may stay open (fixed in December update KB5135566)</h3>
           <p><strong>Affects:</strong> SQL Server on server devices after the October 13, 2026 updates and later updates. Linked server queries to external databases, with Oracle and PostgreSQL named, may leave connections open instead of closing them.</p>
-          <p class="do"><strong>What to do:</strong> a mitigation is available through Microsoft Support for Business. Microsoft now says the fix is planned for a future Windows update, so do not expect a quick out-of-band update. Deploy with this in mind if you run SQL Server linked servers.</p>
+          <p>Microsoft marked the issue resolved on December 8, 2026. The fix is in the December security update KB5135566 for Windows 11, and KB5134635 for Windows Server 2025, with matching December updates for other supported versions. Source: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 8, 2026.</p>
+          <p class="do"><strong>What to do:</strong> install the December security update. The workaround is no longer needed once it is installed. If you are still on an update from before December 8, the enterprise mitigation through Microsoft Support for Business still applies.</p>
         </article>
 
-        <article class="brief-card status-open">
-          <h3>Printing can fail after the November updates</h3>
-          <p><strong>Affects:</strong> Windows 10 and later, and Windows Server 2016 and later, after the November 2026 security updates. Printing can fail for documents containing images rendered with zero height or width at the selected print resolution. Confirmed in Word via GDI; other apps may be affected. The images can be invisible ones, such as watermarks or layout anchors from document-generation tools, so the user does not need to have added a picture. Microsoft is investigating (alert WI1549472; BleepingComputer and The Register, Nov 12-13).</p>
-          <p class="do"><strong>What to do:</strong> no permanent fix yet, but there is a workaround: remove zero size images from the document, such as a watermark, or export the document to PDF and print the PDF instead. Keep the security update installed, and watch for a Microsoft fix.</p>
+        <article class="brief-card status-fix">
+          <h3>Printing can fail after the November updates (fixed in December update KB5135566)</h3>
+          <p><strong>Affects:</strong> Windows 10 and later, and Windows Server 2016 and later, after the November 2026 security updates. Printing can fail for documents containing images rendered with zero height or width at the selected print resolution. Confirmed in Word via GDI; other apps may be affected. The images can be invisible ones, such as watermarks or layout anchors from document-generation tools, so the user does not need to have added a picture. Microsoft was investigating (alert WI1549472; BleepingComputer and The Register, Nov 12-13).</p>
+          <p>Microsoft fixed it in the December 8, 2026 security updates: KB5135566 for Windows 11, KB5134642 for Windows 10 extended security updates, and the matching December updates for Windows Server. Source: <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, December 8, 2026.</p>
+          <p class="do"><strong>What to do:</strong> install the December security update. Until then, the workaround still works: remove zero size images from the document, such as a watermark, or export the document to PDF and print the PDF instead.</p>
         </article>
 
         <article class="brief-card status-open">
@@ -656,10 +658,11 @@
           <p class="do"><strong>What to do:</strong> no permanent fix yet. As a temporary workaround, Microsoft says to set the ClientAllowUnsignedNtlm registry value to 1 under HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0 on affected clients, but that weakens the relay protection the update added and Microsoft says the setting may be removed in a future update. The long term fix is to switch the affected product to Kerberos where possible, or ask the vendor for an update that meets the new NTLM signing requirements. Plan around May 2027, when Windows servers start requiring NTLM signing by default, so the registry workaround is not a long term answer. Deploy with this in mind if you use a third party proxy or SSO product in the sign in path.</p>
         </article>
 
-        <article class="brief-card status-open">
-          <h3>November update can leave some PCs unable to boot (0xc0000001)</h3>
+        <article class="brief-card status-fix">
+          <h3>November update can leave some PCs unable to boot (0xc0000001) (fixed in December update KB5135566)</h3>
           <p><strong>Affects:</strong> Windows 11 24H2, 25H2, 26H1, and 26H2 after Windows updates released on or after October 28, 2026, starting with the October preview KB5127936 and including the November security update KB5132061. The PC stops at a blue Recovery screen with error 0xc0000001, or loops through Automatic Repair, and Startup Repair says a recently serviced boot binary is corrupt. Microsoft confirmed it as a known issue on December 2, 2026. The cause is an old CD and DVD burning driver, PxHlpa64.sys version 3.1.16 or earlier, installed by Adobe Photoshop Elements 9 or older Roxio, Corel, or Sonic disc burning software: when virtualization-based security (VBS) is enabled, Windows cannot load the driver during startup. Driver version 3.1.17 and later are not affected. The same failure has also been reported on machines without that driver, where turning virtualization off in the BIOS let Windows start again. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 2, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/">BleepingComputer</a>, December 3, 2026; <a href="https://learn.microsoft.com/en-us/answers/a/13043858">Microsoft Q&amp;A thread</a> with several independent reports; Shibukawa PC Support, November 24-25; <a href="https://www.windowsdigitals.com/kb5132061-wont-boot/">WindowsDigitals guide</a>, November 27.</p>
-          <p class="do"><strong>What to do:</strong> before installing updates released on or after October 28, 2026, check whether PxHlpa64.sys is present in C:\Windows\System32\drivers and check its version on the Properties Details tab. If it is version 3.1.16 or earlier, update the software that installed it to get a compatible driver, or uninstall that software if you no longer use it, then install the updates. If a PC will not boot, use the Windows Recovery Environment: open Troubleshoot, Advanced options, Command Prompt, and rename PxHlpa64.sys to PxHlpa64.sys.old so Windows does not load it at startup. Have the BitLocker recovery key ready if BitLocker is on. Turning virtualization (Intel VT-x or AMD SVM) off in the BIOS can also get Windows started, after which you can disable the old driver with sc config PxHlpa64 start= disabled from an elevated command prompt, restart, and turn virtualization back on. Microsoft says a fix is planned in the coming days. Hold the update on machines that still run old burning software until you have checked for the driver.</p>
+          <p>Microsoft marked the issue resolved on December 8, 2026. The December security update KB5135566 prevents additional devices from hitting it. Devices that already cannot boot can recover through the Quick Machine Recovery update KB5143112: if the device is set up to receive Quick Machine Recovery updates, it installs automatically once the PC enters the Windows Recovery Environment and connects to the internet; otherwise open Troubleshoot, Advanced options, Quick machine recovery from the recovery screen. Source: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 8, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/">BleepingComputer</a>, December 8, 2026.</p>
+          <p class="do"><strong>What to do:</strong> install the December update KB5135566, which stops more machines from hitting this. Before installing it on a machine that still runs old burning software, check whether PxHlpa64.sys is present in C:\Windows\System32\drivers and check its version on the Properties Details tab. If it is version 3.1.16 or earlier, update the software that installed it to get a compatible driver, or uninstall that software if you no longer use it, then install the update. If a PC already will not boot, use the Quick Machine Recovery update KB5143112 as described above. The manual fallback still works: use the Windows Recovery Environment, open Troubleshoot, Advanced options, Command Prompt, and rename PxHlpa64.sys to PxHlpa64.sys.old so Windows does not load it at startup. Have the BitLocker recovery key ready if BitLocker is on. Turning virtualization (Intel VT-x or AMD SVM) off in the BIOS can also get Windows started, after which you can disable the old driver with sc config PxHlpa64 start= disabled from an elevated command prompt, restart, and turn virtualization back on.</p>
         </article>
 
         <article class="brief-card status-mit">
@@ -683,8 +686,14 @@
 
         <article class="brief-card status-open">
           <h3>November updates can leave Autodesk Desktop Connector files unreadable</h3>
-          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page.</p>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page. Microsoft still lists it as the only known issue in the December update KB5135566, so it also affects machines that install December.</p>
           <p class="do"><strong>What to do:</strong> do not replace the cloud file with the suspect download, and check that the intended app can actually open the downloaded revision before handing the file on. Autodesk suggests right-clicking the affected file in File Explorer, choosing Free Up Space, and reopening it to download a fresh copy. For enterprise devices, Microsoft has a mitigation available through Microsoft Support for Business: open a case through Engage Center for Windows SDK for Windows 11, System Services Development, Cloud Filter API, and request the workaround from internal KB5138279. No public fix yet.</p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Task Manager can show the CPU speed stuck at the base speed</h3>
+          <p><strong>Affects:</strong> Windows 11 25H2 and 26H2 after the November 19 preview KB5132057, and now also after the December security update KB5135566, which carries the same changes. Task Manager, Performance, CPU, shows the Speed reading stuck at or near the processor base speed even under load, on Intel and AMD machines. It is a display bug only: tools such as HWiNFO and CPU-Z show the CPU boosting normally, and performance is not affected. Uninstalling the update restores the correct reading. Microsoft has not listed it as a known issue yet, but it is now reported by more than one outlet and by multiple users on Microsoft's own forums (Pureinfotech and WindowsDigitals, December 8-9).</p>
+          <p class="do"><strong>What to do:</strong> no fix yet, and the next regular servicing update is in January 2027. Do not uninstall the December security update to fix a display reading; check HWiNFO or CPU-Z if you need the real clock speed. Watch for a Microsoft fix in January.</p>
         </article>
 
         <article class="brief-card status-open">
@@ -723,7 +732,7 @@
           <p class="do"><strong>What to do:</strong> install the November update. No workaround needed after that.</p>
         </article>
 
-        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has fifteen confirmed breakage issues above.</p>
+        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has sixteen confirmed breakage issues above.</p>
       </section>
 
       <section aria-labelledby="know-h">
@@ -743,7 +752,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · Zero Day Initiative, The November 2026 Security Update Review · Adobe security bulletins</p>
-        <p>Prepared November 10, 2026; breakage watch updated December 3, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Prepared November 10, 2026; breakage watch updated December 9, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
