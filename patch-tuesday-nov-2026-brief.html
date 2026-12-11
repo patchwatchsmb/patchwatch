@@ -401,7 +401,7 @@
         </p>
         <h1>November 2026 Security Updates</h1>
         <p class="tagline">What Microsoft and Adobe actually released on November 10, the handful of fixes that matter, and what the updates are known to break.</p>
-        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 10, 2026</p>
+        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 11, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">1,094</span>
@@ -686,14 +686,20 @@
 
         <article class="brief-card status-open">
           <h3>November updates can leave Autodesk Desktop Connector files unreadable</h3>
-          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page. Microsoft also lists it as a known issue in the December update KB5135566, so it also affects machines that install December.</p>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page. Microsoft also lists it as a known issue in the December update KB5135566 and the December 10 out-of-band update KB5143579, so it also affects machines that install December.</p>
           <p class="do"><strong>What to do:</strong> do not replace the cloud file with the suspect download, and check that the intended app can actually open the downloaded revision before handing the file on. Autodesk suggests right-clicking the affected file in File Explorer, choosing Free Up Space, and reopening it to download a fresh copy. For enterprise devices, Microsoft has a mitigation available through Microsoft Support for Business: open a case through Engage Center for Windows SDK for Windows 11, System Services Development, Cloud Filter API, and request the workaround from internal KB5138279. No public fix yet.</p>
         </article>
 
         <article class="brief-card status-mit">
           <h3>December update KB5135566 can break Bluetooth hands-free calling</h3>
           <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the December 8, 2026 security update KB5135566. Bluetooth devices can still pair and connect, but hands-free calling through the Bluetooth Hands-Free Profile can stop working, and the hands-free speaker and microphone endpoints can be missing. Apps that rely on hands-free calling are affected, including Microsoft Phone Link, where the Calls tab can show a could not connect error or the dial pad can be unavailable. Phone Link messaging and notifications are expected to keep working. Microsoft confirmed it as a known issue on December 9, 2026. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 9, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/">BleepingComputer</a>, December 2026.</p>
-          <p class="do"><strong>What to do:</strong> a temporary mitigation is available for IT administrators through Microsoft Support for Business. Microsoft is working on a fix for a future Windows update, and says a Phone Link update to restore calling should be available in the short term, so keep Phone Link updated through the Microsoft Store. If hands-free calling from the PC is business critical, test KB5135566 on a pilot machine with the headsets and phones your staff actually use before broad deployment.</p>
+          <p class="do"><strong>What to do:</strong> a temporary mitigation is available for IT administrators through Microsoft Support for Business. Microsoft is working on a fix for a future Windows update, and says a Phone Link update to restore calling should be available in the short term, so keep Phone Link updated through the Microsoft Store. The December 10 out-of-band update KB5143579 does not fix this issue. If hands-free calling from the PC is business critical, test the December updates on a pilot machine with the headsets and phones your staff actually use before broad deployment.</p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>December update can break Windows Hello sign-in on Intune devices with ESS peripherals</h3>
+          <p><strong>Affects:</strong> Windows 11 devices managed by Microsoft Intune with the EnableESSwithSupportedPeripherals policy enabled, after the December 8, 2026 security update KB5135566. Microsoft confirmed in a service alert to Microsoft 365 customers, reported December 11, 2026, that a recent change to Windows Enhanced Sign-in Security (ESS) requirements can stop some previously supported biometric devices from signing users in with facial recognition, fingerprint, or a PIN. This is a narrow managed-device issue, not a general Windows Hello outage. Microsoft has not published a list of affected cameras or fingerprint readers. Sources: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/">BleepingComputer</a>, December 11, 2026; <a href="https://windowsforum.com/news/windows-11-kb5135566-breaks-windows-hello-on-some-intune-devices-with-ess-policy.456419/">WindowsForum</a>, December 2026.</p>
+          <p class="do"><strong>What to do:</strong> check whether your Intune policy enables ESS with supported peripherals before broad deployment, and pilot the December updates on machines with the external cameras and fingerprint readers your staff actually use. Make sure affected users have a working fallback sign-in method. Microsoft says it is validating a potential workaround with some impacted users while it builds a fix; no workaround or fix date has been published yet.</p>
         </article>
 
         <article class="brief-card status-open">
@@ -738,7 +744,7 @@
           <p class="do"><strong>What to do:</strong> install the November update. No workaround needed after that.</p>
         </article>
 
-        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has sixteen confirmed breakage issues above, plus one confirmed December issue, the Bluetooth hands-free calling failure after KB5135566.</p>
+        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has sixteen confirmed breakage issues above, plus two confirmed December issues after KB5135566: the Bluetooth hands-free calling failure and the Windows Hello sign-in failure on Intune devices with ESS peripherals.</p>
       </section>
 
       <section aria-labelledby="know-h">
@@ -758,7 +764,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · Zero Day Initiative, The November 2026 Security Update Review · Adobe security bulletins</p>
-        <p>Prepared November 10, 2026; breakage watch updated December 10, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Prepared November 10, 2026; breakage watch updated December 11, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
