@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 13, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 14, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">54</span>
+            <span class="num">57</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -467,10 +467,32 @@
         </div>
 
         <article class="brief-card status-open">
+          <h3>Malware was hidden in official Mailbird email app installers and updates for Windows</h3>
+          <p>Mailbird confirmed over the weekend that some official Windows x64 installers and in-app updates for Mailbird Next version 4.38.2, released November 19, were modified to include malware. Genuine and tampered packages carry the same version number, so running 4.38.2 does not by itself mean a computer was infected. Mailbird says a limited number of users were affected, all potentially impacted customers have been informed, and it cannot confirm whether anyone used the access the malware provided. A researcher who analyzed a tampered copy described the payload as a remote access trojan built on the Mythic framework, contacting bleakmidnight.com. Mailbird removed the affected downloads and released version 4.39.1, which detects the identified malware, shows an in-app security alert, and removes the components it finds.</p>
+          <p class="do"><strong>Why it matters:</strong> an email app sits next to a small business inbox, saved passwords, and customer mail, and this malware arrived through the vendor update channel staff are told to trust. If anyone at your business installed or updated Mailbird Next on Windows, update to 4.39.1 or later now and watch for the security alert, then run a full antivirus scan. If malware is detected, change email and other sensitive passwords from a different trusted device, revoke active sessions, and follow Mailbird advice to reinstall Windows from trusted media. IT providers should block bleakmidnight.com for all applications, not only browsers, and search endpoint, DNS, and proxy logs for it.</p>
+          <p>Sources: <a href="https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2">Mailbird security notice</a> · <a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>A Microsoft 365 flaw let phishers forge email from 101 brands, and the fakes passed authentication checks</h3>
+          <p>Security firm Guardio reported on December 14 that attackers abused a Microsoft 365 flaw it calls SoftSeal to send phishing email that appeared to come from 101 well known brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS. The campaign started in October. Guardio observed about 50,000 of the messages aimed at its own customers over two months and estimates about 10 million across the whole campaign; that total is an estimate, not a measured count. The trick used an attacker controlled Microsoft 365 tenant and a quirk in Enhanced Filtering for Connectors, so the forged mail passed sender authentication checks and landed in inboxes without the usual warnings. Microsoft confirmed the issue on December 5, deployed an out-of-band fix on December 6, and published an advisory on December 10. Microsoft says it found no evidence that customer tenants, mailboxes, or data were accessed, and Guardio says the activity went silent after the fix.</p>
+          <p class="do"><strong>Why it matters:</strong> small businesses rely on Microsoft 365 filtering and on staff checking whether a message really came from a supplier, bank, or software vendor. For about two months, that check could look clean on a forged message. No action is needed to receive Microsoft fix, and Microsoft advises against turning off Enhanced Filtering for Connectors. The lasting steps are to sign outbound mail with DKIM, move DMARC to quarantine or reject once legitimate senders are authenticated, and review DMARC reports for mail claiming to be from your domain.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/">BleepingComputer</a> · <a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands">Guardio</a> · <a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Police disrupted the Akira ransomware gang, but Akira is still operating</h3>
+          <p>Europol and Eurojust announced on December 14 that police in 12 countries, including the United States, acted against the Akira ransomware group on December 9. Investigators seized or disrupted more than 300 servers and domains, copied more than 750 servers for evidence, seized more than 3 million euros in cryptocurrency and cash, and arrested a suspected bulletproof hosting provider in Romania. Law enforcement has identified more than 12,000 victim businesses worldwide since Akira became active in March 2023 and estimates the group extorted about 355 million euros. No decryptor was announced. BleepingComputer reports the gang continues to operate and its data leak site remains online, and authorities warn that Akira does not delete stolen data after payment and may still sell it.</p>
+          <p class="do"><strong>Why it matters:</strong> Akira has hit businesses of many sizes, including small firms, by encrypting systems and threatening to publish stolen files. This operation damaged its infrastructure, but it did not shut the group down, so do not treat Akira as gone. Keep offline or immutable backups tested, patch internet facing systems, protect remote access with multifactor authentication, and do not pay on the promise that stolen data will be deleted.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/">BleepingComputer</a> · <a href="http://thehackernews.com/2026/12/police-seize-over-300-servers-and.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
           <h3>Attackers are breaking into exposed Vite development servers and planting a backdoor</h3>
           <p>Palo Alto Networks Unit 42 reported on December 10 that attackers are exploiting a critical flaw in Vite, the frontend build tool and development server behind a large share of modern websites, tracked as CVE-2026-140097 and scored 9.1 out of 10. The flaw lets an unauthenticated attacker send one HTTP request to a Vite development server that is reachable over the network and read files or run operating system commands, with no login needed. Production websites built with Vite are not affected; only development servers explicitly exposed to the network, for example with the --host option, are at risk. Unit 42 saw attackers run reconnaissance, then download a Rust loader called cellbudget.exe that hides encrypted shellcode inside a fake battery chemistry data table and installs the Havoc backdoor in memory, with its traffic disguised as Kubernetes API calls. VulnCheck says exploitation began on December 1, less than a day after the CVE was published, starting with theft of environment variables, and CISA added the flaw to its Known Exploited Vulnerabilities catalog on December 11 with a December 14 federal patch deadline. Fixed versions are Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, and vite-plus 1.5.1.</p>
+          <p>Update, December 14: a second implant is now being delivered through the same Vite flaw. Lupovis reported that on December 12 it captured three versions in seven hours of a backdoor that hides a /_sw_rpc endpoint inside the developer's own Vite server and answers inside the attacker's HTTP requests, so it does not call out to a separate command server. It goes after AI coding tool logins first, including Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI, then environment files, cloud and Kubernetes configuration, and Docker files. It can gain root through passwordless sudo or the Docker socket, plant the operator's SSH key, and steal the victim's private SSH key, which keeps working after the planted key is removed.</p>
           <p class="do"><strong>Why it matters:</strong> small web shops and in-house developers often leave a Vite development server reachable from the office network or the internet for testing, and those machines usually hold cloud keys, AI provider keys and source code. If your team builds websites with Vite, update it now, bind development servers to localhost only, and if one was exposed and unpatched since December 1, rotate every secret that was on that machine and check it for the Havoc backdoor.</p>
-          <p>Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html?m=1">The Hacker News</a></p>
+          <p>Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html?m=1">The Hacker News</a> · <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">The Hacker News (December 14 update)</a> · <a href="https://www.infosecurity-magazine.com/news/vite-flaw-ai-coding-tool-logins/">Infosecurity Magazine</a></p>
         </article>
 
         <article class="brief-card status-open">
@@ -881,7 +903,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 13, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 14, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
