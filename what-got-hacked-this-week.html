@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 15, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 16, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">59</span>
+            <span class="num">60</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,13 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Attackers are exploiting two more flaws in the Acronis Backup plugin web hosts use, and one version has no fix yet</h3>
+          <p>Acronis confirmed that attackers are exploiting two more vulnerabilities, tracked only by its internal IDs SEC-12765 and SEC-12778, in limited, targeted attacks against the Acronis Backup plugin for cPanel and WHM. Web hosts and server administrators use that plugin to connect cPanel and WHM to Acronis cloud backup, so they can back up whole servers and restore individual sites, databases, and mailboxes. Acronis released hotfix build 1.9.3.1036 on December 15, fixing six vulnerabilities in total, one rated high severity and five medium, but it has not said whether either exploited flaw is the high severity one and has published no CVE numbers or technical details. Customers on version 1.9.3 should update to build 1.9.3.1036 as soon as possible. Customers on version 1.9.4 have no fixed build yet and are told to downgrade to 1.9.3 until one ships. This is the third Acronis Backup plugin flaw exploited in recent months, after a September privilege escalation flaw and CVE-2026-87887 earlier in December, which CISA added to its Known Exploited Vulnerabilities catalog.</p>
+          <p class="do"><strong>Why it matters:</strong> many small business websites sit on cPanel hosting where the host, not the business, controls the backup plugin, and a flaw there puts the backup and restore path itself in reach. If you run your own cPanel and WHM server, apply build 1.9.3.1036 now, or downgrade from 1.9.4 as Acronis directs. If a host runs your site, ask whether it uses the Acronis Backup plugin and which build it is on. After updating, check for unexpected changes to protection plans and unknown pre or post commands in Backup Options, and if compromise is suspected, replace the API client credentials by deleting the existing local API client and registering a new one with a new client ID and secret.</p>
+          <p>Sources: <a href="https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/">Help Net Security</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Hackers breached Yotpo, the reviews vendor behind many online stores, and took shopper order data</h3>
@@ -918,7 +925,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 15, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 16, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
