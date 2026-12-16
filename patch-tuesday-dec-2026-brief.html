@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>(function(){try{var t=window.localStorage.getItem("pw-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="icon" href="data:," />
+    <title>PatchWatch: December 2026 Security Updates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+<style>
+      :root {
+        --bg: #f4f7fa;
+        --surface: #ffffff;
+        --surface-2: #e8f0f8;
+        --ink: #132334;
+        --ink-2: #42566b;
+        --ink-3: #6b7f92;
+        --line: #d9e3ec;
+        --line-strong: #b9cbdc;
+        --accent: #1a5a9c;
+        --accent-ink: #ffffff;
+        --accent-soft: #e8f0f8;
+        --red: #b42318;
+        --red-solid: #b42318;
+        --red-soft: #fdecea;
+        --amber: #b7791f;
+        --amber-soft: #fdf3e0;
+        --green: #1a6b4a;
+        --green-soft: #e6f4ec;
+        --navy: #013968;
+        --navy-deep: #012740;
+        --navy-mid: #0a4472;
+        --blue-bright: #2e7cc4;
+        --sky: #7fb3e0;
+        --navy-ink: #ffffff;
+        --navy-ink-2: #c9ddef;
+        --radius: 10px;
+        --radius-lg: 14px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0a1826;
+          --surface: #0f2338;
+          --surface-2: #122c47;
+          --ink: #eaf1f8;
+          --ink-2: #b9cbdd;
+          --ink-3: #8aa0b5;
+          --line: #223a52;
+          --line-strong: #33506e;
+          --accent: #6ea8dc;
+          --accent-ink: #0a1826;
+          --accent-soft: #122c47;
+          --red: #f08a7d;
+          --red-soft: #3d1b16;
+          --amber: #e3aa3c;
+          --amber-soft: #3a2c10;
+          --green: #5ec98a;
+          --green-soft: #123324;
+          --navy-ink-2: #a9c4de;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a1826;
+        --surface: #0f2338;
+        --surface-2: #122c47;
+        --ink: #eaf1f8;
+        --ink-2: #b9cbdd;
+        --ink-3: #8aa0b5;
+        --line: #223a52;
+        --line-strong: #33506e;
+        --accent: #6ea8dc;
+        --accent-ink: #0a1826;
+        --accent-soft: #122c47;
+        --red: #f08a7d;
+        --red-soft: #3d1b16;
+        --amber: #e3aa3c;
+        --amber-soft: #3a2c10;
+        --green: #5ec98a;
+        --green-soft: #123324;
+        --navy-ink-2: #a9c4de;
+        color-scheme: dark;
+      }
+      :root[data-theme="light"] { color-scheme: light; }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3, h4 { font-family: "Archivo", "Public Sans", -apple-system, sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--navy);
+        color: var(--navy-ink);
+        padding: 0;
+      }
+      .hero .wrap { padding-top: 30px; }
+      .hero .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--navy-ink-2);
+        margin: 0 0 14px;
+      }
+      .hero .kicker svg { flex: none; }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(38px, 7vw, 56px);
+        line-height: 1.02; letter-spacing: -0.02em; font-weight: 700;
+      }
+      .hero .tagline {
+        margin: 0 0 8px;
+        font-size: clamp(17px, 2.6vw, 20px);
+        line-height: 1.45; max-width: 640px;
+        color: var(--navy-ink);
+      }
+      .hero .updated {
+        margin: 0 0 30px; font-size: 13.5px; color: var(--navy-ink-2);
+      }
+      .stats {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid rgba(255,255,255,0.16);
+      }
+      .stat { padding: 20px 22px 24px 0; }
+      .stat + .stat { border-left: 1px solid rgba(255,255,255,0.16); padding-left: 22px; }
+      .stat .num {
+        display: block; font-size: clamp(26px, 4.5vw, 36px); font-weight: 700;
+        letter-spacing: -0.01em; line-height: 1.1;
+      }
+      .stat .lbl { display: block; margin-top: 5px; font-size: 13.5px; line-height: 1.4; color: var(--navy-ink-2); }
+      @media (max-width: 640px) {
+        .stats { grid-template-columns: 1fr; }
+        .stat { padding: 16px 0; }
+        .stat + .stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.16); padding-left: 0; }
+      }
+
+      /* ---------- Sections ---------- */
+      main { padding: 36px 0 8px; }
+      section { margin-bottom: 40px; }
+      .sec-head { margin-bottom: 16px; }
+      .sec-head h2 {
+        margin: 0 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em;
+      }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 680px; }
+
+      /* ---------- Patch-first card ---------- */
+      .patch-first {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--red);
+        border-radius: var(--radius-lg);
+        padding: 24px 26px;
+      }
+      .patch-first .flag {
+        display: inline-block; margin: 0 0 10px;
+        background: var(--red-soft); color: var(--red);
+        font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .patch-first h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+      .patch-first .lede { margin: 0 0 18px; color: var(--ink-2); font-size: 15.5px; }
+      .flaws { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+      @media (max-width: 640px) { .flaws { grid-template-columns: 1fr; } }
+      .flaw {
+        background: var(--surface-2); border-radius: var(--radius);
+        padding: 16px 18px;
+      }
+      .flaw .cve { font-size: 15px; font-weight: 600; }
+      .flaw .cvss {
+        display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600;
+        background: var(--red); color: #fff; padding: 2px 8px; border-radius: 999px;
+        vertical-align: 2px;
+      }
+      .flaw h4 { margin: 6px 0 4px; font-size: 15.5px; font-weight: 600; }
+      .flaw p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+      .action-box {
+        background: var(--accent-soft); border-radius: var(--radius);
+        padding: 16px 18px; font-size: 15.5px;
+      }
+      .action-box strong { color: var(--accent); }
+
+      /* ---------- Tables ---------- */
+      .table-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius-lg); overflow: hidden;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      thead th {
+        text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ink-3);
+        padding: 12px 16px; border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      tbody td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      tbody tr:last-child td { border-bottom: none; }
+      td.product { font-weight: 600; }
+      td.cve { white-space: nowrap; font-size: 13.5px; }
+      td.date { white-space: nowrap; color: var(--ink-2); }
+      .chip {
+        display: inline-block; white-space: nowrap;
+        font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      }
+      .chip-red { background: var(--red-soft); color: var(--red); }
+      .chip-amber { background: var(--amber-soft); color: var(--amber); }
+      .chip-green { background: var(--green-soft); color: var(--green); }
+      .chip-neutral { background: var(--surface-2); color: var(--ink-2); }
+      .table-note { margin: 12px 2px 0; font-size: 14px; color: var(--ink-2); }
+      .who-cares {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius-lg); padding: 18px 22px;
+      }
+      .who-cares h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+      .who-cares ul { margin: 0; padding: 0; list-style: none; }
+      .who-cares li { padding: 5px 0; font-size: 14.5px; color: var(--ink-2); }
+      .who-cares li strong { color: var(--ink); font-weight: 600; }
+      @media (max-width: 640px) {
+        thead { display: none; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        tbody tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+        tbody tr:last-child { border-bottom: none; }
+        tbody td { border-bottom: none; padding: 2px 16px; }
+        td.cve, td.date { white-space: normal; }
+        td.date::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-3); font-size: 12.5px; }
+        td.status { padding-top: 6px; }
+      }
+
+      /* ---------- EOL watch ---------- */
+      .eol-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 680px) { .eol-list { grid-template-columns: 1fr; } }
+      .eol {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius-lg); padding: 18px 20px;
+      }
+      .eol .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .eol h3 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.3; }
+      .eol .when { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-3); }
+      .eol p.note { margin: 10px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+      /* ---------- Directory ---------- */
+      .dir-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+      .dir-tools input[type="search"] {
+        flex: 1 1 260px; padding: 11px 14px; font: inherit; font-size: 15px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: var(--radius);
+      }
+      .dir-tools input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .cat-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+      .cat-btn {
+        font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+        padding: 6px 13px; border-radius: 999px;
+        background: var(--surface); color: var(--ink-2); border: 1px solid var(--line);
+      }
+      .cat-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .dir-group { margin-bottom: 26px; }
+      .dir-group h3 {
+        margin: 0 0 10px; font-size: 13px; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3);
+      }
+      .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+      .tool {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 18px;
+      }
+      .tool h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; }
+      .tool p { margin: 0; font-size: 14px; color: var(--ink-2); }
+      .dir-empty { display: none; padding: 28px 0; color: var(--ink-2); font-size: 15px; }
+      .dir-note { margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
+
+      /* ---------- Newsletter / sponsor ---------- */
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+      .promo { border-radius: var(--radius-lg); padding: 24px 26px; }
+      .promo h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+      .promo p { margin: 0 0 14px; font-size: 15px; }
+      .promo .pill {
+        display: inline-block; font-size: 12.5px; font-weight: 600;
+        padding: 4px 11px; border-radius: 999px;
+      }
+      .promo-news { background: var(--accent-soft); }
+      .promo-news p { color: var(--ink-2); }
+      .promo-news .pill { background: var(--accent); color: var(--accent-ink); }
+      .sub-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .sub-row input[type="email"] {
+        flex: 1 1 200px; padding: 11px 14px; font: inherit; font-size: 15px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: var(--radius);
+      }
+      .sub-row input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .sub-row button {
+        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+        padding: 11px 18px; border-radius: var(--radius);
+        background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink);
+      }
+      .sub-row button:disabled { opacity: 0.6; cursor: default; }
+      .sub-status { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+      .sub-status:empty { display: none; }
+      .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+      .promo-sponsor { background: var(--surface); border: 1px dashed var(--ink-3); }
+      .promo-sponsor p { color: var(--ink-2); }
+      .sponsor-link {
+        display: inline-block; font-size: 14px; font-weight: 600;
+        padding: 9px 16px; border-radius: 999px; text-decoration: none;
+        background: var(--accent); color: var(--accent-ink);
+        border: 1px solid var(--accent);
+      }
+      .sponsor-link:hover { text-decoration: underline; }
+      .sponsor-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        border-top: 1px solid var(--line); margin-top: 16px;
+        padding: 26px 0 40px; color: var(--ink-2); font-size: 13.5px;
+      }
+      footer p { margin: 0 0 8px; max-width: 720px; }
+      footer .sources strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Brief page additions ---------- */
+      .draft-banner {
+        position: sticky; top: 0; z-index: 50;
+        background: #b3261e; color: #ffffff;
+        text-align: center; font-size: 13px; font-weight: 600;
+        padding: 8px 14px; letter-spacing: 0.02em;
+      }
+      .brief-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 14px;
+      }
+      .brief-card .cve { font-size: 15px; font-weight: 600; }
+      .brief-card h3 { margin: 6px 0 4px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+      .brief-card p { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+      .brief-card p:last-child { margin-bottom: 0; }
+      .brief-card .do { color: var(--ink); }
+      .brief-card .do strong { color: var(--accent); }
+      .status-open { border-left: 4px solid var(--red); }
+      .status-mit { border-left: 4px solid var(--amber); }
+      .status-fix { border-left: 4px solid var(--green); }
+      .src-list { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
+      .src-list li { padding: 2px 0; }
+      a { color: var(--accent); }
+    
+      /* ---------- Theme picker ---------- */
+      .hero-top { max-width: 1280px; margin: 0 auto; padding: 10px 20px 0; display: flex; align-items: center; justify-content: flex-end; }
+      .theme-switch { display: inline-flex; align-items: center; gap: 1px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 1px; background: rgba(255,255,255,0.08); }
+      .theme-switch button { appearance: none; border: 0; background: transparent; color: #cfe2f2; font: inherit; font-size: 9px; font-weight: 700; line-height: 1.2; padding: 1px 5px; border-radius: 999px; cursor: pointer; min-height: 16px; }
+      .theme-switch button[aria-pressed="true"] { background: #ffffff; color: #013968; }
+      .theme-switch button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+      /* ===== Site nav ===== */
+      .site-nav { background: var(--navy-deep); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+      .site-nav .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 28px; padding-top: 10px; padding-bottom: 10px; }
+      .site-nav a { color: #a9c4de; text-decoration: none; font-size: 14.5px; font-weight: 500; letter-spacing: 0.01em; padding: 2px 0; }
+      .site-nav a.nav-home { display: inline-flex; align-items: center; gap: 6px; }
+      .site-nav a:hover, .site-nav a:focus-visible { color: #ffffff; }
+    </style>
+  </head>
+  <body>
+    <!-- ================= SITE NAV ================= -->
+    <nav class="site-nav" aria-label="Site">
+      <div class="wrap">
+        <a class="nav-home" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="#7fb3e0" aria-hidden="true"><path d="M8 1.2 15 7.6h-2.1V14a.9.9 0 0 1-.9.9h-2.8V10.6H6.8v4.3H4A.9.9 0 0 1 3.1 14V7.6H1Z"/></svg>Home</a>
+        <a href="patch-tuesday-dec-2026-brief.html">Patch Tuesday Brief</a>
+        <a href="patch-tuesday-dec-2026-cve-list.html">Full CVE List</a>
+        <a href="what-got-hacked-this-week.html">What Got Hacked</a>
+        <a href="index.html#kev-h">Actively Exploited</a>
+        <a href="index.html#eol-h">EOL Watch</a>
+        <a href="index.html#dir-h">Directory</a>
+        <a href="sponsor.html">Sponsor</a>
+      </div>
+    </nav>
+
+        <header class="hero">
+      <script>(function(){try{var t=window.localStorage.getItem("pw-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+      <div class="hero-top">
+        <div class="theme-switch" role="group" aria-label="Color mode">
+          <button type="button" data-theme-btn="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="kicker">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden="true">
+            <path d="M8 0.8 15 3.2v5c0 4.4-2.9 7.5-7 8.9C3.9 15.7 1 12.6 1 8.2v-5L8 0.8Z" fill="#7fb3e0"/>
+            <path d="M5.2 9.1 7.2 11.1 10.9 6.9" stroke="#013968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Patch Tuesday Brief
+        </p>
+        <h1>December 2026 Security Updates</h1>
+        <p class="tagline">What Microsoft and Adobe actually released on December 8, the handful of fixes that matter, and what the updates are known to break.</p>
+        <p class="updated">Brief published December 15, 2026 · Breakage watch updated December 15, 2026</p>
+        <div class="stats">
+          <div class="stat">
+            <span class="num">1,541</span>
+            <span class="lbl">fixes in Microsoft's December release by BleepingComputer's count, the largest Patch Tuesday ever, after November's 1,094</span>
+          </div>
+          <div class="stat">
+            <span class="num">4</span>
+            <span class="lbl">zero-days tied to this release: two exploited at release, and two more, in .NET and IIS, exploited within days</span>
+          </div>
+          <div class="stat">
+            <span class="num">116</span>
+            <span class="lbl">fixes from Adobe across ten products, none known to be exploited yet</span>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var btns = document.querySelectorAll("[data-theme-btn]");
+          if (!btns.length) return;
+          var stored = "system";
+          try { stored = window.localStorage.getItem("pw-theme") || "system"; } catch (e) {}
+          if (stored !== "light" && stored !== "dark") stored = "system";
+          function apply(mode) {
+            if (mode === "system") { document.documentElement.removeAttribute("data-theme"); }
+            else { document.documentElement.setAttribute("data-theme", mode); }
+            btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-btn") === mode ? "true" : "false"); });
+          }
+          apply(stored);
+          btns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              var mode = b.getAttribute("data-theme-btn");
+              try { window.localStorage.setItem("pw-theme", mode); } catch (e) {}
+              apply(mode);
+            });
+          });
+        })();
+      </script>
+    </header>
+
+    <main class="wrap">
+      <section aria-labelledby="glance-h">
+        <div class="sec-head">
+          <h2 id="glance-h">The release at a glance</h2>
+          <p>Every Patch Tuesday ships hundreds of fixes. This table is the whole month on one screen: who released what, how bad the worst bug is, and whether attackers are already using any of it.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Release</th>
+                <th scope="col">Fixes</th>
+                <th scope="col">Worst severity</th>
+                <th scope="col">Exploited?</th>
+                <th scope="col">PatchWatch take</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="product">Microsoft, all products</td>
+                <td class="date">1,541 CVEs, 105 Critical</td>
+                <td class="date">Critical, top CVSS 9.8</td>
+                <td class="status"><span class="chip chip-red">Yes, 4 bugs</span></td>
+                <td class="date">Patch .NET, IIS, and Exchange first</td>
+              </tr>
+              <tr>
+                <td class="product">Adobe Acrobat and Reader</td>
+                <td class="date">36 CVEs</td>
+                <td class="date">High, top CVSS 8.6</td>
+                <td class="status"><span class="chip chip-green">No</span></td>
+                <td class="date">Routine: let the apps auto update to 26.003.22210</td>
+              </tr>
+              <tr>
+                <td class="product">Adobe, other nine products</td>
+                <td class="date">80 CVEs</td>
+                <td class="date">Critical, top CVSS 10.0 in ColdFusion</td>
+                <td class="status"><span class="chip chip-green">No</span></td>
+                <td class="date">Patch soon if you run ColdFusion; the rest is routine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Counts differ by method. BleepingComputer counts 1,541 flaws disclosed on Patch Tuesday itself, excluding 548 fixed earlier in December, 546 of them in Mariner, Microsoft's Azure Linux. The Zero Day Initiative counts 1,329 Microsoft CVEs. Microsoft's full December document, retrieved December 15, lists 2,845 entries including Mariner, Edge and Chromium, and flaws added after December 8; every one of them is on the CVE list page.</p>
+      </section>
+
+      <section aria-labelledby="matter-h">
+        <div class="sec-head">
+          <h2 id="matter-h">The ones that matter</h2>
+          <p>Out of 1,541 Microsoft fixes, these are the ones a small business or its IT provider should care about this month, worst first.</p>
+        </div>
+
+        <article class="brief-card status-open">
+          <span class="cve mono">CVE-2026-142748</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 9.8</span>
+          <h3>.NET Framework flaw on IIS servers, exploited and now used by ransomware (NemesIIS)</h3>
+          <p>One unauthenticated request to an IIS server running classic ASP.NET on .NET Framework runs code as the web app. Attackers were exploiting it within hours of the December 8 release, CISA added it to the Known Exploited Vulnerabilities catalog on December 9 with a December 12 federal deadline, and by December 12 it was being used to deploy ransomware. Huntress counted at least 3,395 impacted servers in about 3,066 organizations, with ASP.NET machine keys stolen, which gives attackers a way back in even after patching. A self-spreading worm is also scanning for it.</p>
+          <p class="do"><strong>What to do:</strong> install the December .NET Framework update on every IIS server and restart, internet-facing first. If a server was exposed before patching, check for compromise and rotate the ASP.NET machine keys. Windows Server 2012 R2 has no patch; take those IIS servers off the internet.</p>
+        </article>
+
+        <article class="brief-card status-open">
+          <span class="cve mono">CVE-2026-145693</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 9.3</span>
+          <h3>Exchange Server web mail flaw, exploited, still no patch</h3>
+          <p>A crafted email runs JavaScript in the browser of anyone who opens it in Outlook on the web. It was already being exploited before Patch Tuesday, CISA listed it on December 7 with a December 10 federal deadline, and the December release brought no fix: as of December 15 there is still only Microsoft's emergency mitigation, rolled out automatically through the Exchange Emergency Mitigation Service. Exchange 2016 and 2019 are vulnerable and will never be patched; the fix, when it comes, is for Exchange Server Subscription Edition.</p>
+          <p class="do"><strong>What to do:</strong> confirm the mitigation is actually applied on your Exchange servers, especially if you blocked the similar mitigation earlier this year, because it does not come back on its own. If you still run Exchange 2016 or 2019, this is one more reason to plan the move.</p>
+        </article>
+
+        <article class="brief-card">
+          <span class="cve mono">CVE-2026-105519</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 8.1</span>
+          <h3>Second IIS flaw, fixed in out-of-band updates on December 10</h3>
+          <p>Two days after Patch Tuesday, Microsoft shipped emergency out-of-band Windows updates for a second, separate IIS remote code execution flaw that is also being exploited. The December 8 cumulative update does not cover it. The out-of-band packages are cumulative and supersede the December cumulative, so deploying both is redundant, but the separate December .NET Framework update for the flaw above is still required.</p>
+          <p class="do"><strong>What to do:</strong> deploy the out-of-band cumulative instead of, or on top of, the December cumulative: KB5143579 for Windows 11 24H2, 25H2, and 26H2, KB5143580 for Server 2025, KB5143584 for Server 2022. Internet-facing IIS first.</p>
+        </article>
+
+        <article class="brief-card">
+          <span class="cve mono">CVE-2026-139934</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 9.8</span>
+          <h3>Azure API Management flaw used to steal customer secrets</h3>
+          <p>Attackers exploited this flaw to steal API credentials and secrets from Azure API Management customers. Microsoft fixed it on the service side on November 19, before Patch Tuesday, and CISA listed it with a December 7 federal deadline. The catch: the fix does not invalidate secrets that were already taken.</p>
+          <p class="do"><strong>What to do:</strong> nothing to install. If you use Azure API Management, rotate your API credentials and secrets, because anything exposed before November 19 may still work for an attacker.</p>
+        </article>
+
+        <article class="brief-card">
+          <span class="cve mono">CVE-2026-118158</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 9.8</span>
+          <h3>Exchange Server remote code execution, fixed</h3>
+          <p>Separate from the unpatched web mail flaw above, December also fixes a Critical remote code execution flaw in Exchange Server Subscription Edition, in updates KB5133455 (RTM) and KB5133456 (CU1). On premises Exchange faces the internet and holds every mailbox, which is why it stays a favorite target.</p>
+          <p class="do"><strong>What to do:</strong> patch Exchange this week, and confirm the web mail mitigation for the flaw above at the same time.</p>
+        </article>
+
+        <article class="brief-card">
+          <span class="cve mono">CVE-2026-20961</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 7.2</span> <span class="cve mono">CVE-2026-135312</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 6.8</span>
+          <h3>Two flaws were public before the fix</h3>
+          <p>Two December flaws were publicly disclosed before patches existed, which shortens the time attackers need. One is an elevation of privilege flaw in Microsoft Entra Connect Sync, the tool that syncs on premises accounts to the cloud. The other is in Windows Narrator and can let someone with physical access to a PC bypass sign-in restrictions.</p>
+          <p class="do"><strong>What to do:</strong> make sure Entra Connect servers get the December updates, and do not defer the Windows cumulative on shared or public-facing PCs.</p>
+        </article>
+        <p class="table-note">That is the highlights cut. Want every fix, not just these? <a href="patch-tuesday-dec-2026-cve-list.html">See the CVE list</a>: every CVE in the December release in one searchable table.</p>
+      </section>
+
+      <section aria-labelledby="kb-h">
+        <div class="sec-head">
+          <h2 id="kb-h">The update packages</h2>
+          <p>The December cumulative update for each Windows version, plus the December 10 out-of-band packages that supersede them, so you can confirm your machines pulled the right one.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Update</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="product">Windows 11, versions 24H2, 25H2, 26H2</td>
+                <td class="cve mono">KB5135566</td>
+                <td class="date">Main December cumulative. Superseded by out-of-band KB5143579. Hotpatch variant KB5135659</td>
+              </tr>
+              <tr>
+                <td class="product">Windows 11, version 26H1</td>
+                <td class="cve mono">KB5135564</td>
+                <td class="date">Superseded by out-of-band KB5143578</td>
+              </tr>
+              <tr>
+                <td class="product">Windows 10, versions 21H2 and 22H2 (ESU)</td>
+                <td class="cve mono">KB5134642</td>
+                <td class="date">Extended security updates. Superseded by out-of-band KB5143583</td>
+              </tr>
+              <tr>
+                <td class="product">Windows Server 2025</td>
+                <td class="cve mono">KB5134635</td>
+                <td class="date">Superseded by out-of-band KB5143580. Hotpatch variant KB5134633</td>
+              </tr>
+              <tr>
+                <td class="product">Windows Server 2022</td>
+                <td class="cve mono">KB5133464</td>
+                <td class="date">Superseded by out-of-band KB5143584</td>
+              </tr>
+              <tr>
+                <td class="product">Windows Server 2019</td>
+                <td class="cve mono">KB5134640</td>
+                <td class="date">Superseded by out-of-band KB5143582</td>
+              </tr>
+              <tr>
+                <td class="product">Windows Server 2016</td>
+                <td class="cve mono">KB5143581</td>
+                <td class="date">Out-of-band IIS fix. Server 2016 support ends January 12, 2027</td>
+              </tr>
+              <tr>
+                <td class="product">.NET Framework</td>
+                <td class="cve mono">KB5137282</td>
+                <td class="date">Separate cumulative carrying the NemesIIS fix; KB varies by Windows version. KB5137282 covers Windows 11 24H2 and 25H2 and Server 2025</td>
+              </tr>
+              <tr>
+                <td class="product">Exchange Server Subscription Edition</td>
+                <td class="cve mono">KB5133455 / KB5133456</td>
+                <td class="date">RTM and CU1. No fix yet for the exploited web mail flaw CVE-2026-145693, mitigation only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="break-h">
+        <div class="sec-head">
+          <h2 id="break-h">Update breakage watch</h2>
+          <p>What recent updates are known to break, checked daily against Microsoft's release health pages and credible admin reports. Confirmed items only, with the workaround where one exists. December issues first, then issues carried over from November that are still open.</p>
+        </div>
+
+<article class="brief-card status-open">
+          <h3>December update can repeatedly fail to install with error 0x800f081f</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 devices that previously installed a Windows update released on or after October 28, 2026, such as the October 2026 preview update KB5127936. Microsoft opened this as an investigating known issue on December 11, 2026, and added it to the KB5135566 support page on December 14, 2026 with that broader scope: the December security update KB5135566 and later updates can download successfully, then repeatedly fail during installation with error 0x800f081f, sometimes after reaching 99 percent. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 11, 2026; <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, updated December 14, 2026.</p>
+          <p class="do"><strong>What to do:</strong> if a machine shows 0x800f081f, check its update history for an update released on or after October 28, 2026, and do not keep retrying the same install in a loop. Microsoft has not published a workaround or fix yet and says it is investigating. Track these machines separately so a failed December install is not mistaken for a patched machine, and watch release health for the mitigation. The December 11 Bluetooth fix KB5143899 does not resolve this issue.</p>
+        </article>
+
+<article class="brief-card status-mit">
+          <h3>December update can break Windows Hello sign-in on Intune devices with ESS peripherals: rollback available</h3>
+          <p><strong>Affects:</strong> Windows 11 devices managed by Microsoft Intune with the EnableESSwithSupportedPeripherals policy enabled, after the December 8, 2026 security update KB5135566. Microsoft confirmed in a service alert to Microsoft 365 customers, reported December 11, 2026, that a recent change to Windows Enhanced Sign-in Security (ESS) requirements can stop some previously supported biometric devices from signing users in with facial recognition, fingerprint, or a PIN. This is a narrow managed-device issue, not a general Windows Hello outage. Microsoft has not published a list of affected cameras or fingerprint readers. Sources: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/">BleepingComputer</a>, December 11, 2026; <a href="https://windowsforum.com/news/windows-11-kb5135566-breaks-windows-hello-on-some-intune-devices-with-ess-policy.456419/">WindowsForum</a>, December 2026.</p>
+          <p class="do"><strong>What to do:</strong> Microsoft closed the incident on December 11, 2026 with a Known Issue Rollback (release health WI1588583, via Microsoft 365 alert MO1587500). The rollback can be deployed before installing the December security update, but on managed devices an administrator must deploy it by Group Policy or Intune and restart the device; do not assume it arrived on its own. Check whether your Intune policy enables ESS with supported peripherals, pilot on machines with the external cameras and fingerprint readers your staff actually use, and make sure affected users have a working fallback sign-in method until the rollback is confirmed in place.</p>
+        </article>
+
+<article class="brief-card status-fix">
+          <h3>Bluetooth hands-free calling broken by KB5135566: fixed in KB5143899</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the December 8, 2026 security update KB5135566. Bluetooth devices can still pair and connect, but hands-free calling through the Bluetooth Hands-Free Profile can stop working, and the hands-free speaker and microphone endpoints can be missing. Apps that rely on hands-free calling are affected, including Microsoft Phone Link, where the Calls tab can show a could not connect error or the dial pad can be unavailable. Phone Link messaging and notifications are expected to keep working. Microsoft confirmed it as a known issue on December 9, 2026, and marked it resolved on December 11, 2026. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 9, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/">BleepingComputer</a>, December 2026.</p>
+          <p class="do"><strong>What to do:</strong> install the December 11 out-of-band update KB5143899 (builds ending .10253) on Windows 11 24H2, 25H2, and 26H2, KB5143901 on 26H1, or hotpatch KB5143900 on hotpatch devices, then test hands-free calling and Phone Link. The December 10 out-of-band update KB5143579 does not fix this issue, so machines that stopped there still need the December 11 update. No workaround is needed once the fix is installed.</p>
+        </article>
+
+<article class="brief-card status-fix">
+          <h3>December hotpatch can stop Windows starting with error 0xC0000428: fixed in KB5144098</h3>
+          <p><strong>Affects:</strong> enterprise devices enrolled in hotpatching, running Windows 11 24H2, 25H2, or 26H2 or Windows Server 2025, after the December 2026 hotpatch updates KB5135659 (December 8), KB5143587 (December 10), or KB5143900 (December 11). On restart, Windows can fail to start and display error 0xC0000428 because it cannot verify the signatures of certain hotpatched drivers that load during startup. Microsoft says it observed this only on a limited number of enterprise devices in its own environment, with no reports outside that environment, and shipped the fix as a proactive measure. Devices on the standard monthly cumulative update are not in scope. Sources: <a href="https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-11/2026/kb5144098-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5144098</a>, December 14, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/">BleepingComputer</a>, December 15, 2026.</p>
+          <p class="do"><strong>What to do:</strong> the out-of-band hotpatch KB5144098 for Windows 11 24H2, 25H2, and 26H2, and KB5143994 for Windows Server 2025, install automatically on hotpatch-enrolled devices and take effect without a restart. Confirm the fix is present on enrolled devices before their next restart cycle. KB5144098 does not resolve the Autodesk Desktop Connector issue or the msi.dll app launch issue, which Microsoft still lists as known issues.</p>
+        </article>
+
+        <p class="table-note"><strong>Still open from November.</strong> These issues started with earlier updates and are not fixed yet, so they carry over here until they close. Fixed November issues stay on the <a href="patch-tuesday-nov-2026-brief.html">November brief</a>.</p>
+
+<article class="brief-card status-open">
+          <h3>November updates can leave Autodesk Desktop Connector files unreadable (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November 10 security update KB5132061 or the November 10 hotpatch KB5132043. Microsoft also lists it in the notes for the November 19 preview KB5132057. When an existing cloud file is replaced with a larger revision, Autodesk Desktop Connector can report that the sync succeeded while portions of the downloaded file are unreadable. Revit or other apps may then report the file as corrupt, for example with a "Data in File... is corrupt" error. Microsoft added it as a known issue on December 1, 2026, and is investigating (alert WI1575996). Autodesk has confirmed the problem on its own status page. Microsoft also lists it as a known issue in the December update KB5135566, the December 10 out-of-band update KB5143579, the December 11 out-of-band update KB5143899, and the December 14 hotpatch KB5144098, so it also affects machines that install December and neither the Bluetooth fix nor the hotpatch startup fix resolves it.</p>
+          <p class="do"><strong>What to do:</strong> do not replace the cloud file with the suspect download, and check that the intended app can actually open the downloaded revision before handing the file on. Autodesk suggests right-clicking the affected file in File Explorer, choosing Free Up Space, and reopening it to download a fresh copy. For enterprise devices, Microsoft has a mitigation available through Microsoft Support for Business: open a case through Engage Center for Windows SDK for Windows 11, System Services Development, Cloud Filter API, and request the workaround from internal KB5138279. No public fix yet.</p>
+        </article>
+
+<article class="brief-card status-open">
+          <h3>Hotpatch KB5132043 can stop the Print Spooler (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the November hotpatch KB5132043. The Print Spooler service stops, installed printers show as "Not connected", and nothing prints, including Print to PDF. Reinstalling printer drivers does not help. Uninstalling KB5132043 and restarting restores printing. Microsoft confirmed in a service alert on November 20 (reported by BleepingComputer on November 23) that the hotpatch can stop the spooler on devices running Forcepoint DLP Endpoint Agent: the print option can be greyed out, or selecting a printer can error, because the spooler fails to start. Spooler crashes on machines without Forcepoint are still not listed as a known issue by Microsoft (Neowin, Nov 17; Microsoft Q&amp;A threads).</p>
+          <p class="do"><strong>What to do:</strong> if your machines run Forcepoint DLP Endpoint Agent, Forcepoint has a temporary workaround for its customers through its support portal (sign in required). Otherwise, hold KB5132043 on machines that print, or uninstall it temporarily if printing already broke, then install the standard November cumulative update KB5132061 and restart, which admins report restores printing. No permanent fix yet. This is separate from the zero size image printing issue above, which hits documents rather than the spooler itself.</p>
+        </article>
+
+<article class="brief-card status-open">
+          <h3>November hotpatch KB5132043 can stop Office and other apps from launching (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2 and later devices that installed the November hotpatch KB5132043 through Windows Autopatch. Office and third party apps can fail to install, launch, or run, showing error 0xC0000099. Microsoft says it hits apps that load the 32-bit Windows Installer library, msi.dll, most often 32-bit apps, but 64-bit apps can be hit too. Devices on the standard November cumulative update KB5132061 are not affected. Microsoft confirmed it on November 19 in service alert WI1559710 (BleepingComputer, Neowin, The Register).</p>
+          <p>This also explains the Citrix Workspace App (LTSR) launch failure reported November 17, where an admin traced the failure to msi_hotpatch.dll in the same hotpatch. That report is now covered by this Microsoft-confirmed issue.</p>
+          <p class="do"><strong>What to do:</strong> Microsoft's workaround is a registry change: back up the registry, then set HotPatchTableSize to 2000 under HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management, and restart the device. No permanent fix yet. If you deploy through Altiris rather than Windows Autopatch, your machines should not have the hotpatch, but check any Autopatch-enrolled devices.</p>
+        </article>
+
+<article class="brief-card status-open">
+          <h3>November updates can break sign in through some NTLM proxies and single sign on tools (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 23H2, 24H2, 25H2, 26H1, and 26H2, Windows 10 Enterprise LTSC 2021, and Windows Server 2016 through 2025 after the November 10, 2026 security updates. Sign in can fail through third party authentication proxies, single sign on (SSO) products, and application packaging tools that use NTLM. Microsoft confirmed it on November 25 in support article KB5135557 (BleepingComputer, Nov 25). The November updates are the first phase of tighter NTLM message signing, a fix for the RPC Runtime flaw CVE-2026-118737, and some third party products do not implement NTLM correctly, so Windows now rejects their sign in attempts. Fortinet has already confirmed its Single Sign On Mobility Agent with FortiAuthenticator is affected, and Omnissa App Volumes agents have also been reported failing after the November updates. Microsoft plans phase 2 for May 2027, when Windows servers will start requiring NTLM signing by default and will reject clients that do not offer it, so any workaround has a deadline. This is separate from the October NTLMv1 enforcement change that can break office Wi-Fi, listed below.</p>
+          <p class="do"><strong>What to do:</strong> no permanent fix yet. As a temporary workaround, Microsoft says to set the ClientAllowUnsignedNtlm registry value to 1 under HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0 on affected clients, but that weakens the relay protection the update added and Microsoft says the setting may be removed in a future update. The long term fix is to switch the affected product to Kerberos where possible, or ask the vendor for an update that meets the new NTLM signing requirements. Plan around May 2027, when Windows servers start requiring NTLM signing by default, so the registry workaround is not a long term answer. Deploy with this in mind if you use a third party proxy or SSO product in the sign in path.</p>
+        </article>
+
+<article class="brief-card status-mit">
+          <h3>High CPU usage and slow sign-in after the November update on devices without TPM 2.0 (still open)</h3>
+          <p><strong>Affects:</strong> some Windows 11 devices after the November 2026 security update KB5132061 and later updates, including the December update KB5135566. Microsoft added this as a known issue on December 15, 2026. Affected devices can show elevated CPU usage by svchost.exe, delays at startup or sign-in, and applications or input that stop responding, with repeated KeyPreGenTask failures in Event Viewer (errors 0x80090010 or 0x80090030). It has been reported in virtual desktop infrastructure (VDI) environments, on devices without a Trusted Platform Module (TPM) or with certain third-party virtual TPM configurations. Windows 11 requires TPM 2.0. Source: <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, updated December 15, 2026.</p>
+          <p class="do"><strong>What to do:</strong> run Get-Tpm in an elevated PowerShell window. If TpmPresent is False, enable TPM 2.0 on the device. If TPM 2.0 cannot be enabled right away, Microsoft offers a temporary Known Issue Rollback: install and configure the special Group Policy for your Windows version, set it to Disabled, and restart. The rollback downloads are listed on the KB5135566 page for Windows 11 24H2, 25H2, and 26H2 and Windows Server 2025, and separately for Windows 11 26H1. If a device has a hotpatch update installed, Microsoft says you must uninstall it and install the standard cumulative update for the rollback to apply. Microsoft is still investigating, so treat the rollback as temporary while you restore a supported TPM configuration.</p>
+        </article>
+
+<article class="brief-card status-open">
+          <h3>Task Manager can show the CPU speed stuck at the base speed (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, 26H1, and 26H2 after the November 19 preview KB5132057 and later updates, including the December security update KB5135566. Task Manager, Performance, CPU, shows the Speed reading stuck at or near the processor base speed, or at a fixed low value, even under load, on Intel and AMD machines. It is a display bug only: tools such as HWiNFO and CPU-Z show the CPU boosting normally, and performance is not affected. Microsoft confirmed it as a known issue on December 11, 2026. Source: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 11, 2026.</p>
+          <p class="do"><strong>What to do:</strong> no fix yet; Microsoft says a resolution is planned for a future Windows update, and the December 11 Bluetooth fix KB5143899 does not resolve it. Do not uninstall the December security update to fix a display reading; check HWiNFO or CPU-Z if you need the real clock speed.</p>
+        </article>
+
+<article class="brief-card status-open">
+          <h3>October preview can break Windows Firewall policy export (Event ID 2042 at boot) (still open)</h3>
+          <p><strong>Affects:</strong> Windows 11 26H2 after the October 28 preview KB5127936, and also seen after the November 10 cumulative KB5132061, which incorporated the preview changes for 25H2 and 26H2. At startup, Event Viewer logs a Windows Firewall with Advanced Security error, Event ID 2042, a configuration read failure with SettingType 18 and error 0x80070005 (Access denied). The firewall keeps protecting the PC, and configuring or deploying rules still works, but exporting a firewall policy through Group Policy can fail, which breaks backups and reuse of rules across devices. Microsoft confirmed the issue (alert WI1575989, reported by The Register on December 2) and says a fix is planned for a future Windows update, with no date given.</p>
+          <p class="do"><strong>What to do:</strong> do not treat the boot error as a security outage. Check Windows Security, Firewall and network protection, to confirm the profiles are in their expected state. Before changing firewall rules, confirm the policy export or backup step actually completed, since a successful rule deployment does not prove you have a transferable copy. No fix yet; watch for a future Windows update.</p>
+        </article>
+
+        <p class="table-note">The December cycle has four confirmed breakage issues above: the 0x800f081f install failure (investigating), the Windows Hello sign-in failure on Intune devices with ESS peripherals (Known Issue Rollback available), the Bluetooth hands-free calling failure (fixed in KB5143899), and the hotpatch startup failure 0xC0000428 (fixed in KB5144098 and KB5143994). Seven earlier issues are carried over still open.</p>
+      </section>
+
+      <section aria-labelledby="know-h">
+        <div class="sec-head">
+          <h2 id="know-h">Worth knowing</h2>
+          <p>Notable fixes and gotchas that sit outside the exploited list but can still bite a small shop.</p>
+        </div>
+        <article class="brief-card">
+          <h3>Intune compliance rules can flag patched PCs as non-compliant</h3>
+          <p>December is the first security release where Windows 11 build revisions run to five digits: KB5135566 lands at build .10248. Intune compliance rules written with a maximum build revision of .9999 can mark fully patched PCs non-compliant. Microsoft flagged this in advisory MC1575953.</p>
+          <p class="do"><strong>What to do:</strong> if you manage Intune compliance policies, update any build revision caps before the December update rolls out, or expect a wave of false non-compliant devices.</p>
+        </article>
+        <article class="brief-card">
+          <span class="cve mono">CVE-2026-130526</span><span class="cvss" style="display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px;">CVSS 10.0</span>
+          <h3>Adobe ColdFusion flaw scores a perfect 10</h3>
+          <p>The worst Adobe flaw this month is in ColdFusion, an XML external entity flaw that can lead to remote code execution, scored CVSS 10.0. Adobe knows of no exploitation for any of its December flaws, but internet-facing ColdFusion servers are exactly the kind of forgotten system attackers scan for.</p>
+          <p class="do"><strong>What to do:</strong> if you or a vendor run ColdFusion, patch it promptly. The Acrobat and Reader updates can ride the normal auto-update.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · BleepingComputer, December 2026 Patch Tuesday coverage · Zero Day Initiative, The December 2026 Security Update Review · Adobe security bulletins</p>
+        <p>Prepared December 15, 2026; breakage watch updated December 15, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+      </div>
+    </footer>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
