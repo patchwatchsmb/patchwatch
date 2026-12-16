@@ -372,8 +372,8 @@
     <nav class="site-nav" aria-label="Site">
       <div class="wrap">
         <a class="nav-home" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="#7fb3e0" aria-hidden="true"><path d="M8 1.2 15 7.6h-2.1V14a.9.9 0 0 1-.9.9h-2.8V10.6H6.8v4.3H4A.9.9 0 0 1 3.1 14V7.6H1Z"/></svg>Home</a>
-        <a href="patch-tuesday-nov-2026-brief.html">Patch Tuesday Brief</a>
-        <a href="patch-tuesday-nov-2026-cve-list.html">Full CVE List</a>
+        <a href="patch-tuesday-dec-2026-brief.html">Patch Tuesday Brief</a>
+        <a href="patch-tuesday-dec-2026-cve-list.html">Full CVE List</a>
         <a href="what-got-hacked-this-week.html">What Got Hacked</a>
         <a href="index.html#kev-h">Actively Exploited</a>
         <a href="index.html#eol-h">EOL Watch</a>
@@ -401,7 +401,7 @@
         </p>
         <h1>November 2026 Security Updates</h1>
         <p class="tagline">What Microsoft and Adobe actually released on November 10, the handful of fixes that matter, and what the updates are known to break.</p>
-        <p class="updated">Brief published November 10, 2026 · Breakage watch updated December 15, 2026</p>
+        <p class="updated">Brief published November 10, 2026 · Breakage watch moved to the <a href="patch-tuesday-dec-2026-brief.html" style="color: var(--navy-ink); text-decoration: underline;">December brief</a> on December 15, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">1,094</span>
@@ -690,29 +690,9 @@
           <p class="do"><strong>What to do:</strong> do not replace the cloud file with the suspect download, and check that the intended app can actually open the downloaded revision before handing the file on. Autodesk suggests right-clicking the affected file in File Explorer, choosing Free Up Space, and reopening it to download a fresh copy. For enterprise devices, Microsoft has a mitigation available through Microsoft Support for Business: open a case through Engage Center for Windows SDK for Windows 11, System Services Development, Cloud Filter API, and request the workaround from internal KB5138279. No public fix yet.</p>
         </article>
 
-        <article class="brief-card status-fix">
-          <h3>Bluetooth hands-free calling broken by KB5135566: fixed in KB5143899</h3>
-          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 after the December 8, 2026 security update KB5135566. Bluetooth devices can still pair and connect, but hands-free calling through the Bluetooth Hands-Free Profile can stop working, and the hands-free speaker and microphone endpoints can be missing. Apps that rely on hands-free calling are affected, including Microsoft Phone Link, where the Calls tab can show a could not connect error or the dial pad can be unavailable. Phone Link messaging and notifications are expected to keep working. Microsoft confirmed it as a known issue on December 9, 2026, and marked it resolved on December 11, 2026. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 9, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/">BleepingComputer</a>, December 2026.</p>
-          <p class="do"><strong>What to do:</strong> install the December 11 out-of-band update KB5143899 (builds ending .10253) on Windows 11 24H2, 25H2, and 26H2, KB5143901 on 26H1, or hotpatch KB5143900 on hotpatch devices, then test hands-free calling and Phone Link. The December 10 out-of-band update KB5143579 does not fix this issue, so machines that stopped there still need the December 11 update. No workaround is needed once the fix is installed.</p>
-        </article>
 
-        <article class="brief-card status-mit">
-          <h3>December update can break Windows Hello sign-in on Intune devices with ESS peripherals: rollback available</h3>
-          <p><strong>Affects:</strong> Windows 11 devices managed by Microsoft Intune with the EnableESSwithSupportedPeripherals policy enabled, after the December 8, 2026 security update KB5135566. Microsoft confirmed in a service alert to Microsoft 365 customers, reported December 11, 2026, that a recent change to Windows Enhanced Sign-in Security (ESS) requirements can stop some previously supported biometric devices from signing users in with facial recognition, fingerprint, or a PIN. This is a narrow managed-device issue, not a general Windows Hello outage. Microsoft has not published a list of affected cameras or fingerprint readers. Sources: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/">BleepingComputer</a>, December 11, 2026; <a href="https://windowsforum.com/news/windows-11-kb5135566-breaks-windows-hello-on-some-intune-devices-with-ess-policy.456419/">WindowsForum</a>, December 2026.</p>
-          <p class="do"><strong>What to do:</strong> Microsoft closed the incident on December 11, 2026 with a Known Issue Rollback (release health WI1588583, via Microsoft 365 alert MO1587500). The rollback can be deployed before installing the December security update, but on managed devices an administrator must deploy it by Group Policy or Intune and restart the device; do not assume it arrived on its own. Check whether your Intune policy enables ESS with supported peripherals, pilot on machines with the external cameras and fingerprint readers your staff actually use, and make sure affected users have a working fallback sign-in method until the rollback is confirmed in place.</p>
-        </article>
 
-        <article class="brief-card status-open">
-          <h3>December update can repeatedly fail to install with error 0x800f081f</h3>
-          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 devices that previously installed a Windows update released on or after October 28, 2026, such as the October 2026 preview update KB5127936. Microsoft opened this as an investigating known issue on December 11, 2026, and added it to the KB5135566 support page on December 14, 2026 with that broader scope: the December security update KB5135566 and later updates can download successfully, then repeatedly fail during installation with error 0x800f081f, sometimes after reaching 99 percent. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 11, 2026; <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, updated December 14, 2026.</p>
-          <p class="do"><strong>What to do:</strong> if a machine shows 0x800f081f, check its update history for an update released on or after October 28, 2026, and do not keep retrying the same install in a loop. Microsoft has not published a workaround or fix yet and says it is investigating. Track these machines separately so a failed December install is not mistaken for a patched machine, and watch release health for the mitigation. The December 11 Bluetooth fix KB5143899 does not resolve this issue.</p>
-        </article>
 
-        <article class="brief-card status-fix">
-          <h3>December hotpatch can stop Windows starting with error 0xC0000428: fixed in KB5144098</h3>
-          <p><strong>Affects:</strong> enterprise devices enrolled in hotpatching, running Windows 11 24H2, 25H2, or 26H2 or Windows Server 2025, after the December 2026 hotpatch updates KB5135659 (December 8), KB5143587 (December 10), or KB5143900 (December 11). On restart, Windows can fail to start and display error 0xC0000428 because it cannot verify the signatures of certain hotpatched drivers that load during startup. Microsoft says it observed this only on a limited number of enterprise devices in its own environment, with no reports outside that environment, and shipped the fix as a proactive measure. Devices on the standard monthly cumulative update are not in scope. Sources: <a href="https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-11/2026/kb5144098-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5144098</a>, December 14, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/">BleepingComputer</a>, December 15, 2026.</p>
-          <p class="do"><strong>What to do:</strong> the out-of-band hotpatch KB5144098 for Windows 11 24H2, 25H2, and 26H2, and KB5143994 for Windows Server 2025, install automatically on hotpatch-enrolled devices and take effect without a restart. Confirm the fix is present on enrolled devices before their next restart cycle. KB5144098 does not resolve the Autodesk Desktop Connector issue or the msi.dll app launch issue, which Microsoft still lists as known issues.</p>
-        </article>
 
         <article class="brief-card status-mit">
           <h3>High CPU usage and slow sign-in after the November update on devices without TPM 2.0</h3>
@@ -762,7 +742,7 @@
           <p class="do"><strong>What to do:</strong> install the November update. No workaround needed after that.</p>
         </article>
 
-        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle now has sixteen confirmed breakage issues above, plus December issues after KB5135566 and the December hotpatches: the Bluetooth hands-free calling failure (fixed in KB5143899), the Windows Hello sign-in failure on Intune devices with ESS peripherals (Known Issue Rollback available), the 0x800f081f install failure (investigating), the hotpatch startup failure 0xC0000428 (fixed in KB5144098 and KB5143994), and high CPU usage with slow sign-in on devices without TPM 2.0 after the November update (Known Issue Rollback available).</p>
+        <p class="table-note">Watch item, not confirmed breakage: KB5132061 tightens PowerShell script signature validation, so signed scripts with invalid UTF-8 may now fail validation. The November cycle has sixteen confirmed breakage issues above. December 2026 breakage, and the November issues still open, are tracked on the <a href="patch-tuesday-dec-2026-brief.html">December brief</a>.</p>
       </section>
 
       <section aria-labelledby="know-h">
@@ -782,7 +762,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · Zero Day Initiative, The November 2026 Security Update Review · Adobe security bulletins</p>
-        <p>Prepared November 10, 2026; breakage watch updated December 15, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Prepared November 10, 2026. December 2026 breakage is tracked on the <a href="patch-tuesday-dec-2026-brief.html">December brief</a>. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
