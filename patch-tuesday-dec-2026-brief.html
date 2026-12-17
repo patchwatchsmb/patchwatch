@@ -401,7 +401,7 @@
         </p>
         <h1>December 2026 Security Updates</h1>
         <p class="tagline">What Microsoft and Adobe actually released on December 8, the handful of fixes that matter, and what the updates are known to break.</p>
-        <p class="updated">Brief published December 15, 2026 · Breakage watch updated December 15, 2026</p>
+        <p class="updated">Brief published December 15, 2026 · Breakage watch updated December 17, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">1,541</span>
@@ -607,10 +607,10 @@
           <p>What recent updates are known to break, checked daily against Microsoft's release health pages and credible admin reports. Confirmed items only, with the workaround where one exists. December issues first, then issues carried over from November that are still open.</p>
         </div>
 
-<article class="brief-card status-open">
-          <h3>December update can repeatedly fail to install with error 0x800f081f</h3>
-          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 devices that previously installed a Windows update released on or after October 28, 2026, such as the October 2026 preview update KB5127936. Microsoft opened this as an investigating known issue on December 11, 2026, and added it to the KB5135566 support page on December 14, 2026 with that broader scope: the December security update KB5135566 and later updates can download successfully, then repeatedly fail during installation with error 0x800f081f, sometimes after reaching 99 percent. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, December 11, 2026; <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, updated December 14, 2026.</p>
-          <p class="do"><strong>What to do:</strong> if a machine shows 0x800f081f, check its update history for an update released on or after October 28, 2026, and do not keep retrying the same install in a loop. Microsoft has not published a workaround or fix yet and says it is investigating. Track these machines separately so a failed December install is not mistaken for a patched machine, and watch release health for the mitigation. The December 11 Bluetooth fix KB5143899 does not resolve this issue.</p>
+<article class="brief-card status-mit">
+          <h3>December update can repeatedly fail to install with error 0x800f081f: automatic repair available</h3>
+          <p><strong>Affects:</strong> Windows 11 24H2, 25H2, and 26H2 devices that previously installed a Windows update released on or after October 28, 2026, such as the October 2026 preview update KB5127936. The December security update KB5135566 and later updates can download successfully, then repeatedly fail during installation with error 0x800f081f, sometimes after reaching 99 percent. Microsoft opened this as an investigating known issue on December 11, 2026, then marked it Mitigated on December 16, 2026 and updated the KB5135566 support page on December 17, 2026. Sources: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2">Microsoft Windows release health, Windows 11 version 26H2</a>, updated December 16, 2026; <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft KB5135566</a>, updated December 17, 2026; <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/">BleepingComputer</a>, December 17, 2026.</p>
+          <p class="do"><strong>What to do:</strong> Microsoft says devices that hit this error now start an automatic repair through Windows Update, after which updates should install successfully, so check Windows Update again before taking heavier steps. If a device is not repaired automatically, Microsoft points to Start, Settings, System, Recovery, then Reinstall now under Fix problems using Windows Update; that reinstalls the current version of Windows while preserving apps, files, and settings. Track affected machines separately until the December install is confirmed, so a failed install is not mistaken for a patched machine. Microsoft plans to fix the trigger in a future Windows update, with no date given. The December 11 Bluetooth fix KB5143899 does not resolve this issue.</p>
         </article>
 
 <article class="brief-card status-mit">
@@ -676,7 +676,7 @@
           <p class="do"><strong>What to do:</strong> do not treat the boot error as a security outage. Check Windows Security, Firewall and network protection, to confirm the profiles are in their expected state. Before changing firewall rules, confirm the policy export or backup step actually completed, since a successful rule deployment does not prove you have a transferable copy. No fix yet; watch for a future Windows update.</p>
         </article>
 
-        <p class="table-note">The December cycle has four confirmed breakage issues above: the 0x800f081f install failure (investigating), the Windows Hello sign-in failure on Intune devices with ESS peripherals (Known Issue Rollback available), the Bluetooth hands-free calling failure (fixed in KB5143899), and the hotpatch startup failure 0xC0000428 (fixed in KB5144098 and KB5143994). Seven earlier issues are carried over still open.</p>
+        <p class="table-note">The December cycle has four confirmed breakage issues above: the 0x800f081f install failure (mitigated, automatic repair available), the Windows Hello sign-in failure on Intune devices with ESS peripherals (Known Issue Rollback available), the Bluetooth hands-free calling failure (fixed in KB5143899), and the hotpatch startup failure 0xC0000428 (fixed in KB5144098 and KB5143994). Seven earlier issues are carried over still open.</p>
       </section>
 
       <section aria-labelledby="know-h">
@@ -701,7 +701,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> Microsoft Security Update Guide and release health pages · CISA Known Exploited Vulnerabilities (KEV) catalog · BleepingComputer, December 2026 Patch Tuesday coverage · Zero Day Initiative, The December 2026 Security Update Review · Adobe security bulletins</p>
-        <p>Prepared December 15, 2026; breakage watch updated December 15, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Prepared December 15, 2026; breakage watch updated December 17, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
