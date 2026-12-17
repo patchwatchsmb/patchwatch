@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 16, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 17, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">60</span>
+            <span class="num">64</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,34 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Attackers exploited a critical Barracuda email gateway flaw to get root access and erase logs</h3>
+          <p>Barracuda said on December 16 that attackers have exploited a critical flaw in its Email Security Gateway appliances, tracked as CVE-2026-151754 with a CVSS v4 score of 9.2. The flaw is a command injection bug in a web component that handles the appliance mail logs and does not verify a login, so a remote attacker can run operating system commands without an account. Barracuda said exploitation affected a limited number of appliances and that attackers gained root access, installed persistent malicious files, and removed log entries. It has not said when the attacks began, how many organizations were hit, or whether email or credentials were reached. All firmware before 9.4.0.033 is affected. Firmware 9.4.x, 9.3.x, and 9.2.x need patch BNSF-40690, while 9.1.x and earlier get no patch and must upgrade to 9.4.0.033. The November Barracuda patches do not fix this flaw, and it was not in the CISA Known Exploited Vulnerabilities catalog as of December 17.</p>
+          <p class="do"><strong>Why it matters:</strong> an email gateway sits in front of a small business mail flow, so root access there can expose mail and credentials and give attackers a foothold inside the network. Confirm patch BNSF-40690 itself is installed, not just the firmware version, because the patch fixes supported branches below 9.4.0.033. Appliances with automatic patching enabled should already have it, and the rest need it applied by hand. Patching stops new attacks through this flaw but does not remove files or changes an attacker already made, so check the appliance for compromise after patching.</p>
+          <p>Sources: <a href="http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Resy took restaurant bookings offline after suspicious activity, with no word yet on customer data</h3>
+          <p>Resy, the American Express owned reservation service used by more than 25,000 restaurants and wineries, said it detected suspicious activity early on December 16 and took its app, resy.com, and ResyOS restaurant software offline for more than seven hours. The outage also hit the booking widget on restaurant websites, guest communications, payments, and Reserve with Google bookings across 27 components, while sister service Tock kept running. On December 17 Resy said it was bringing services back in a controlled, phased approach, with restaurant partners regaining access first. Resy has not said what the suspicious activity was, whether it was a cyberattack, or whether diner or restaurant data was accessed.</p>
+          <p class="do"><strong>Why it matters:</strong> a restaurant that relies on Resy can lose sight of its own bookings when the platform goes down, even if nothing was stolen. If your venue uses Resy, keep a same day copy of reservations outside the platform, watch for a Resy notice about data access, and be wary of messages claiming to be about the outage that ask for passwords or payment details.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/">BleepingComputer</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Attackers are exploiting a critical Drupal flaw that exposes restricted site data without a login</h3>
+          <p>The Drupal security team warned on December 16 that a critical flaw in the core JSON:API module, tracked as CVE-2026-154269, is being exploited in the wild. The module does not sufficiently check access to restricted data and values, so a visitor with no login can obtain non-public site content on sites with JSON:API installed. Drupal has not said how many sites were attacked, when the attacks began, or what data was taken. Fixed releases are Drupal 12.0.1, 11.5.1, and 11.4.15. Drupal 10 reached end of life on December 11, but got a one-off fix in 10.6.24 because of the severity, and those sites should then move to 11.4 or higher. Drupal 11.3.x and earlier, and Drupal 8 and 9, get no fix. Sites without the JSON:API module installed are not affected, and the flaw was not in the CISA Known Exploited Vulnerabilities catalog as of December 17.</p>
+          <p class="do"><strong>Why it matters:</strong> small business and nonprofit sites still run Drupal, often through a host or a developer who set it up years ago, and restricted content can include unpublished pages and account details. Ask whoever maintains your site whether JSON:API is installed and whether core is on a fixed release. If you cannot update right away, uninstalling JSON:API removes the exposure, after checking whether an app or separate front end reads from it. The Drupal Steward firewall service blocks only some attack vectors, so it is not a substitute for updating.</p>
+          <p>Sources: <a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html">The Hacker News</a>, <a href="https://www.drupal.org/project/drupal/releases/12.0.1">Drupal.org release notes</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Hackers breached Redis development systems, took 26 customer database backups, and forced a signing key change</h3>
+          <p>Redis disclosed on December 16 that an attacker got into a service it uses to manage software test results on December 13, used a compromised access key to read stored credentials, and on December 14 used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories. The workflows exposed a limited number of credentials, and the attacker retrieved 8.4 MB of backup data from 26 entry level Redis databases bought through third-party services and held in Redis-managed storage. Redis said the exposure does not extend to any other tier and that it contacted all 26 owners. It revoked the compromised tokens, disabled GitHub Actions across 208 repositories, replaced three GitHub App release keys, and replaced the open source Redis signing key with separate APT and RPM keys, re-signing the packages at packages.redis.io. Redis said it has found no confirmed tampering of Redis packages or container images in the logs it reviewed, and no writes or deletions in its software distribution storage.</p>
+          <p class="do"><strong>Why it matters:</strong> Redis sits behind many small business websites and apps, often installed by a host or developer and rarely looked at again. If you install or update Redis from packages.redis.io, remove the old signing key and configure the replacement before your next install or update, as Redis directs. If you bought an entry level Redis database through a third-party service, watch for direct contact from Redis about your backup.</p>
+          <p>Sources: <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis security incident notice</a>, <a href="https://www.csoonline.com/article/4262596/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos.html">CSO Online</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Attackers are exploiting two more flaws in the Acronis Backup plugin web hosts use, and one version has no fix yet</h3>
@@ -925,7 +953,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 16, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 17, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
