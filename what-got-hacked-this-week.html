@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 17, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 18, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">64</span>
+            <span class="num">65</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,13 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Critical Node.js 26 flaw in JSON parsing can crash apps and run code on the server, no login needed</h3>
+          <p>The Node.js project disclosed on December 17 a critical flaw in the JSON.parse() function built into Node.js 26, tracked as CVE-2026-143945 with a CVSS score of 9.8. The bug is a memory corruption flaw, a use-after-free, in V8 14.6, the JavaScript engine bundled with Node.js 26. A remote attacker who can send JSON to an application can crash it with certain deeply nested, malformed JSON, with no login needed, and the Node.js security team reproduced remote code execution against an official Node.js 26.15.0 binary. The reported exploit needed an endpoint that echoes parsed JSON back, that exact binary, and a direct path to the application with no reverse proxy in between, but the project says those conditions are not a guarantee, and a reverse proxy does not prevent the crashes. All Node.js 26 releases through 26.15.0 are affected, along with Node.js 27 alpha builds through 27.0.0-alpha.0.3.0. Node.js 22 and 24 are not affected. The fix is Node.js 26.15.1 or later, and there is no workaround. The catch: 26.15.1 shipped on December 12 as a regular release before the security impact was confirmed on December 17, so anyone who updated to 26.15.0 in the prior security release is still exposed. No exploitation has been reported, and the flaw was not in the CISA Known Exploited Vulnerabilities catalog as of December 17.</p>
+          <p class="do"><strong>Why it matters:</strong> Node.js runs a huge share of small business websites, stores, and internal tools, often inside vendor products and containers, so version checks need to cover containers and bundled runtimes, not just the main server install. Check every runtime with node --version, upgrade anything on the 26 line below 26.15.1, rebuild container images from updated base images, and restart every Node.js process afterward, because a running process stays vulnerable until it restarts.</p>
+          <p>Sources: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js security advisory</a>, <a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">The Hacker News</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Attackers exploited a critical Barracuda email gateway flaw to get root access and erase logs</h3>
@@ -953,7 +960,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 17, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 18, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
