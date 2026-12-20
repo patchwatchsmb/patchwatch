@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 19, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 20, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">67</span>
+            <span class="num">69</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -467,10 +467,25 @@
         </div>
 
         <article class="brief-card status-open">
-          <h3>FreshBooks took its accounting platform offline after a security threat, and it is still down</h3>
+          <h3>Hackers broke into Exalate Cloud, forcing Jira, Salesforce, ServiceNow and Zendesk to cut off its apps</h3>
+          <p>Exalate said an unauthorized party gained access to part of its Exalate Cloud hosting environment on December 16, and that it identified the security incident on December 17, closed the identified access routes, and notified affected customers directly. Exalate syncs tickets and cases between tools such as Jira Cloud, Salesforce, ServiceNow and Zendesk. As a precaution, Atlassian, Salesforce and Zendesk temporarily disabled the Exalate apps on their platforms and revoked the related access tokens, and synchronization is unavailable for Jira Cloud, Salesforce, ServiceNow and Zendesk. Exalate said database access ran from the evening of December 16 to the early morning of December 17 Central European Time, and that a full backup of each customer node was created on its systems at the instruction of the unauthorized party during that window. The accessed material includes the credentials Exalate uses to connect to customer systems, names and email addresses of people in synchronized items, personal data inside synchronized content, and connection settings and sync rule scripts. Exalate said it has found no evidence the backup was copied out of its environment or that node database data was modified or deleted. All Exalate Cloud nodes were down for maintenance over the December 19 to 20 weekend, with no confirmed restoration timeline as of December 19.</p>
+          <p class="do"><strong>Why it matters:</strong> a sync tool is a bridge with keys to both sides, so a breach at the connector can expose ticket and customer data and leave support and sales teams unable to keep records in step. If your business uses Exalate, do not uninstall the app or package, because Exalate says it cannot be reinstalled while disabled. Review audit logs in the connected tools from December 16 onward for activity by the Exalate integration user that you cannot account for, expect to reauthorize connections when service returns, and treat messages asking for credentials or tokens as phishing.</p>
+          <p>Sources: <a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">Exalate status update</a>, <a href="https://community.exalate.com/t/exalate-cloud-security-incident-frequently-asked-questions/8659">Exalate incident FAQ</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Critical ConnectWise backup agent flaw lets attackers pose as the backup manager and run commands (CVE-2026-155756)</h3>
+          <p>ConnectWise disclosed on December 18 a critical flaw in the Server Backup Agent used by ConnectWise R1Soft Server Backup Manager and ConnectWise Continuity Backup, tracked as CVE-2026-155756 with a CVSS score of 9.8. ConnectWise rates it Critical, Priority 1. A predictable seed in the agent authentication process can let an unauthenticated remote party authenticate as a trusted Backup Manager, under certain circumstances, and execute commands with the privileges of the affected agent. Exploitation requires network access to the agent service, which listens on TCP port 1167. Linux agents before 6.18.8.275 and Windows agents before 6.18.8.274 are affected. R1Soft customers should upgrade the Server Backup Manager to 6.18.8.275 first, then upgrade the agent on each protected server. For Continuity Backup, ConnectWise said no customer action is required because it will deploy the updated agent to partner systems. Until agents are updated, ConnectWise recommends blocking inbound access to TCP port 1167 at the firewall or limiting it to authorized Backup Managers and trusted network sources. No confirmed exploitation and no public proof of concept had been reported as of December 19, and the flaw was not in the CISA Known Exploited Vulnerabilities catalog.</p>
+          <p class="do"><strong>Why it matters:</strong> backup agents run with broad access to the servers small businesses depend on, and many are managed by an MSP, so one exposed agent can put both production systems and recovery copies at risk. Ask your IT provider whether R1Soft or Continuity Backup protects your servers, which agent version is installed, and whether TCP port 1167 is reachable from the internet. Do not wait for the next routine backup window if the agent is exposed.</p>
+          <p>Sources: <a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">ConnectWise security bulletin</a>, <a href="https://www.connectwise.com/company/trust/advisories">ConnectWise advisories</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>FreshBooks is back after a security threat took it offline for three days, with some features still unavailable</h3>
           <p>FreshBooks, the cloud accounting and invoicing platform many small businesses and accountants use, has been offline since the morning of December 17. It first called the outage emergency maintenance, then said on December 18 that it had identified a security threat attempting to target its system on December 17 and isolated its systems as a precaution. Every component on its status page shows a major outage, including the accounting platform, FreshBooks Payments, FreshBooks Payroll, automatic expense import, the Android and iOS apps, the website, billing, and support. On December 19 FreshBooks said the service remains unavailable, that it is aiming to restore service over the weekend, and that based on what it has confirmed to date, it has no indication that information in customer accounts was impacted. FreshBooks has not said what the threat was, whether its systems were compromised, or whether ransomware was involved.</p>
+          <p><strong>Update, December 20:</strong> FreshBooks said customers can log into their accounts again after it brought the service back over the weekend, testing and confirming each step before moving forward. Most services are back online, but data export, the AI Invoice builder, automatic expense categorization of imported bank transactions, and MCP connections to ChatGPT and Claude remain unavailable. FreshBooks repeated that, based on what it has confirmed to date, it has no indication that information in customer accounts was impacted, and that its investigation is ongoing.</p>
           <p class="do"><strong>Why it matters:</strong> if your business invoices, takes payments, or runs payroll through FreshBooks, you cannot reach those records or move that money through the platform until it returns, even if no data was taken. Plan manual invoicing and payroll steps for the weekend, follow the FreshBooks status page for restoration news, and watch for phishing that uses the outage as a lure. When service returns, review account activity, invoices, and payment details before relying on them.</p>
-          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/">BleepingComputer</a></p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/">BleepingComputer</a>, <a href="https://support.freshbooks.com/hc/en-us/articles/51288418846861-December-2026-Incident-Frequently-Asked-Questions-FAQ">FreshBooks incident FAQ</a></p>
         </article>
 
         <article class="brief-card status-open">
@@ -976,7 +991,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 19, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 20, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
