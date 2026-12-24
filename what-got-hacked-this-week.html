@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 23, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 24, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">78</span>
+            <span class="num">81</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,27 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>PaperCut warns attackers are exploiting its print servers, and the patch does not land until December 28</h3>
+          <p>PaperCut warned customers on December 24 that attackers are using AI tools to build complex multi-step attacks against internet-facing PaperCut NG and MF print management servers, and that the attacks are already being used. The vendor said it received private reports from security intelligence groups and Anthropic, has developed fixes for the exploit chains, and will release PaperCut NG and MF 26.0.8 and 25.0.15 on December 28 at 23:00 UTC. It has not published CVE numbers or technical details yet. Recently released versions 26.0.7 and 25.0.14 are affected, and the fixes cannot be backported to version 24 or earlier, so shops still on those branches need to move to a newer branch. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected. Until the fix is applied, PaperCut urges administrators to consider taking internet-facing NG and MF servers off the internet, check for signs of compromise, and be ready to upgrade as soon as the release lands. Signs to look for include unknown administrator accounts, unexpected changes to administrator rights or configuration, unfamiliar plugin files, missing or edited server logs, unexplained service restarts, and outbound connections to unfamiliar addresses.</p>
+          <p class="do"><strong>Why it matters:</strong> print management servers are common in schools, offices and small shops, often reachable for mobile printing and then forgotten over holidays. This is the second AI-assisted attack wave PaperCut has reported in recent months, and there is no patch to apply today. If your NG or MF server can be reached from the internet, block that access now, check the accounts and logs PaperCut lists, and put the December 28 release on the calendar for the moment it ships. PaperCut warns that bots can reverse engineer and weaponize fixes within 24 to 48 hours, so waiting until January is the risky move.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">BleepingComputer</a>, <a href="http://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Attacker broke into Frappe Cloud and scanned customer site databases for secrets, so every customer should treat its site as affected</h3>
+          <p>Frappe, the company behind the ERPNext business software and the Frappe Cloud hosting service, said an attacker used security flaws in its software on December 23 to get into its internal systems, then into Frappe Cloud servers and customer sites. The activity was highly automated and Frappe believes it was driven by AI agents hunting for secrets, especially API keys for AI providers. The attacker scanned site databases across Frappe Cloud regions, so Frappe told every customer to treat its site as affected even if nothing looks unusual. Exposed data can include credentials in site_config.json and bench environment variables, passwords, API secrets and tokens saved in the site, the encryption_key that protects them, and GitHub tokens connected to Frappe Cloud. On a smaller number of sites the attacker also logged in, created API keys or added Server Scripts, and in a few cases copied more data or changed user records. On December 24 Frappe said the flaw is fixed, the incident appears contained, and no new attacker activity has been seen since that morning. It turned off SSH and direct database access for now, logged out dashboard and support users, rotated their API keys and OAuth sessions, and reset Administrator passwords, API keys and login sessions on customer sites.</p>
+          <p class="do"><strong>Why it matters:</strong> ERPNext is exactly the kind of all-in-one system a small business runs its orders, invoices and customer records on, and the stored secrets connect it to payment, email, storage and AI services. Containment does not cancel keys that were already copied. If your site is on Frappe Cloud, revoke third-party credentials at each provider first, starting with AI provider keys, then rotate the encryption_key before entering new credentials, regenerate user API secrets, and review users, roles and Server Scripts for changes since December 23. Check provider usage and billing for activity you do not recognize, and do not change db_password, which Frappe warns can break your site.</p>
+          <p>Sources: <a href="https://docs.frappe.io/cloud/security-incident-2026-12-23">Frappe Cloud security incident notice</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Card skimming crew poisoned vendor scripts at DigiCert and Barnes and Noble, and researchers now tie it to more than 300 payment pages</h3>
+          <p>Security firm Sansec reported that a card skimming group it calls QuickFetch changed two scripts hosted by privacy software provider Clarip on December 21. One script ran on Barnes and Noble, SparkNotes, Paper Source, Tattered Cover and Joseph-Beth, and the other on Music and Arts and Musician's Friend. Both were reported and cleaned up the same day. On December 22 Sansec found a payment card skimmer on DigiCert's shopping cart, injected through TransPerfect's OneLink translation service. The skimmer collected card numbers, expiration dates, CVVs, names, addresses, phone numbers and email addresses when a shopper clicked to pay, encrypted the data, and sent it to the attackers over WebRTC. Sansec found no malicious code in the files of 77 other OneLink customers, which suggests DigiCert was specifically targeted. On December 24, Guardio Labs tied the same loader to an operation it calls PartyLine spanning more than 300 payment pages in eight countries, including parking fine, utility, county property tax, social security, prison phone credit and ticketing portals, plus a platform behind more than 220 furniture stores. Guardio counted more than 1.69 million requests for the malicious loader between November 10 and December 18. Apart from Fandango, which warned customers in mid-November, how much card data was actually stolen at the other named brands remains unverified, and no victim counts have been published.</p>
+          <p class="do"><strong>Why it matters:</strong> a small online store loads scripts from reviews, translation, privacy, accessibility and analytics vendors, and any one of those files can carry a skimmer onto your checkout without your own site being hacked. Inventory every script on your payment pages, remove vendors you no longer use, and ask the ones you keep how they protect the files they serve. If you bought a certificate on DigiCert's cart around December 22, watch that card closely and ask your issuer about replacing it. Shoppers should treat unexpected refund or verify your card messages with suspicion.</p>
+          <p>Sources: <a href="https://sansec.io/research/quickfetch-supply-chain-attacks">Sansec</a>, <a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">BleepingComputer</a>, <a href="http://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html">The Hacker News</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Scylla Cloud attacker came back with stolen credentials the company had already deleted from its build server</h3>
@@ -609,8 +630,9 @@
         <article class="brief-card status-open">
           <h3>Hackers breached Yotpo, the reviews vendor behind many online stores, and took shopper order data</h3>
           <p>Yotpo, the e-commerce platform many online stores use for product reviews and loyalty programs, confirmed that a third party got unauthorized access to its data and downloaded information from some merchant stores. Yotpo told customers on December 10 that it had become aware of third-party claims of access, sent affected merchants a notice and a list of affected shoppers on December 12, and said on December 14 that outside experts had confirmed the access is now contained. The data relates to orders placed with merchants that use Yotpo and may include shopper names, email addresses, phone numbers, and order and product details. Barnes and Noble, which uses Yotpo for reviews on bn.com and papersource.com, warned customers on December 14 and said payment data was not included. Yotpo has not said how many merchants or shoppers were affected or how the attacker got in, and some merchants have received messages from the third party.</p>
+          <p><strong>Update, December 24:</strong> Casio said on December 22 that the Yotpo breach may have exposed 1,350,867 customer records from its online stores in Japan, the United States and the United Kingdom, the first hard count from any Yotpo client. The records may include names, email addresses and phone numbers. Casio said its own systems and customer accounts were not accessed, and payment card data was not shared with Yotpo. BleepingComputer reported on December 23 that Kmart, Ledger, Bonds and Barnes and Noble are also affected. Yotpo still has not published a total across all merchants or said how the attacker got in.</p>
           <p class="do"><strong>Why it matters:</strong> a small online store can lose its customers names, contact details, and order history through a reviews or loyalty app it plugged in years ago, and that data is enough for convincing phishing that mentions a real order. If your store uses Yotpo, look for its December 10 and December 12 notices, rotate your Yotpo API secret and Loyalty API key now as Yotpo recommends for all customers, and do not reply to or click links in any message from the third party. Warn customers that order emails or texts asking for passwords or payment details are scams.</p>
-          <p>Sources: <a href="https://www.yotpo.com/blog/notice-of-security-incident/">Yotpo security incident notice</a></p>
+          <p>Sources: <a href="https://www.yotpo.com/blog/notice-of-security-incident/">Yotpo security incident notice</a>, <a href="https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/">BleepingComputer (December 23 update)</a></p>
         </article>
 
         <article class="brief-card status-open">
@@ -1059,7 +1081,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 23, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 24, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
