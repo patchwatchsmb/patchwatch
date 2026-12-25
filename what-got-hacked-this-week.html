@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 24, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 25, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">81</span>
+            <span class="num">84</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,27 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>ZeroTier was broken into, and customers are told to rebuild their networks and reset MFA</h3>
+          <p>ZeroTier, the virtual networking service many small shops and IT providers use to connect offices, servers and remote devices without opening firewall ports, disclosed on December 25 that an intruder had unauthorized access to its systems between December 18 and 22. It detected the activity on December 21. Preliminary findings say the access reached ZeroTier internal network, databases and limited billing data, and possibly code repositories. Four services were affected: the Legacy Central Dashboard, the New Central Dashboard, the Controller Pool and Identity Management. The central risk is the keys for network controllers ZeroTier hosts for customers. Those keys decide which devices may join a network and what its settings are. ZeroTier says the attacker could have accessed the hosted controller keys, that it cannot confirm whether that happened, and that it has no evidence the keys were taken or used to change a customer network. It also says traffic through ZeroTier networks is end to end encrypted and cannot be read by ZeroTier or by devices outside the network. ZeroTier says it rotated its own credentials and security keys, patched the vulnerabilities involved, deployed new servers and increased monitoring, and that networks created after the notice run on new controller keys and are unaffected. It has not said how the intruder got in, who it was, or how many customers are affected, and the investigation is still open.</p>
+          <p class="do"><strong>Why it matters:</strong> this is not a password reset notice. If hosted controller keys were copied, changing settings on an old network does not remove the risk, because the old network stays tied to the old keys. If your business or your IT provider uses ZeroTier Central, create new networks, move every device to them, and then retire the old networks. Reset multifactor authentication on the ZeroTier account, or turn it on if it was never enabled, and check the account for devices, administrators and network settings you do not recognize. Go to ZeroTier directly rather than through a link in an email, because breach notices are prime phishing material.</p>
+          <p>Sources: <a href="https://status.zerotier.com/posts/details/PEAUZTB">ZeroTier security notice</a>, <a href="https://cyberinsider.com/zerotier-data-breach-network-security/">CyberInsider</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Critical Adminer flaw lets anyone who can open the login page run code, and the Docker image still ships a vulnerable version</h3>
+          <p>Adminer, the single file PHP database management tool many small web shops and developers leave on a server or in a container, released version 6.3.4 on December 25 to fix a critical flaw rated 9.8 out of 10 and tracked as GHSA-ppcf-545x-q33p, with no CVE number at publication time. A visitor with no account can run code on the web server through the login page. Adminer connects to the database server a visitor names before it checks the login, so a strong password does not block the attack, and the login-ip plugin does not stop it either. The published attack goes through the PostgreSQL PDO driver, which many PHP installs carry even when the team only uses Adminer for MySQL. It needs that driver present, outbound connections from the web server to a host the attacker controls, a temporary directory that allows programs to run, and OpenSSL 3.x with engine support. Every Adminer release through 6.3.3 is affected, and no fixed 5.x release was listed. The advisory includes a working proof of concept, and no attacks on real installations had been publicly reported at publication time. The gotcha is Docker: shortly after 3:30 p.m. UTC on December 25, the official image latest tag still pointed at affected version 6.3.2, and Docker Hub counts more than 100 million pulls of the image. In that image the web server account owns the web directory, so an attacker could change Adminer itself and collect database logins typed into it. No escape to the Docker host has been demonstrated.</p>
+          <p class="do"><strong>Why it matters:</strong> Adminer is exactly the kind of forgotten admin tool that stays reachable on a small business web server, a staging box or a container long after the job it was installed for. Replace every deployed Adminer file with 6.3.4 or later, including old copies kept under other filenames, and do not trust a Docker pull alone: check the version inside the running container and recreate it once a fixed image exists, or deploy the patched file yourself. Until then, limit who can reach the login page at the network or web server level. Search web access logs for requests where the db parameter carries %00 and the user name carries sslkey, and if a login page was exposed, compare the deployed files with known good copies and change database logins that may have been collected.</p>
+          <p>Sources: <a href="https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p">Adminer security advisory</a>, <a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Leaked Adoptium signing key was used to point a Temurin Java download at an outside host</h3>
+          <p>Eclipse Adoptium, the project behind the widely used free Eclipse Temurin Java development kit, confirmed a security incident on the evening of December 24, rotated all affected secrets, and took its download API offline while it verifies its build systems and Temurin releases, with no restoration timeline. Earlier that day, workflows pushed under two project bot accounts printed CI secrets into public GitHub Actions logs in a form log masking does not recognize, according to SafeDep, the firm that reported the incident. The exposed secrets included the marketplace signing key, Artifactory, Docker Hub and Jenkins credentials, Slack and Codecov tokens, and three bot account tokens. At 15:26:50 UTC, the adoptium-bot account merged a change to the marketplace data that pointed the Temurin JDK 17.0.21.1+2 Linux x64 download link at an outside HTTP host, with fresh signatures that verify against the project marketplace signing key. The same account reverted the change at 15:31:00 UTC. Whether the marketplace ever served the altered listing is not established, researchers found no Temurin release file changed, and the listing kept the official archive name and SHA-256 checksum, so a client that checks the checksum would reject whatever the outside host returned. The leaked key signs marketplace listings, not Temurin releases, which carry a separate GPG signature. One commit message described the activity as an authorized penetration test, and no public confirmation of that has appeared.</p>
+          <p class="do"><strong>Why it matters:</strong> Temurin ran on 35 percent of production Java services in a Datadog June sample, the largest share of any Java distribution measured, so small shops and their software vendors pull it into builds and servers routinely. An installed JDK does not change when a listing changes, and the checksum never did, so this is a verify and wait story rather than a rebuild everything story. If you fetched that Temurin 17 Linux x64 archive through the marketplace or API on December 24, check its SHA-256 and GPG signature against the official release. Expect downloads and CI jobs that rely on the Adoptium API to fail while it is offline, pause installs and upgrades from packages.adoptium.net until the project confirms its repository review, and search build and DNS logs for the outside host named in the report.</p>
+          <p>Sources: <a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html">The Hacker News</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>PaperCut warns attackers are exploiting its print servers, and the patch does not land until December 28</h3>
@@ -1081,7 +1102,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 24, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 25, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
