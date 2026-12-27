@@ -419,7 +419,7 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 26, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 27, 2026</p>
         <div class="stats">
           <div class="stat">
             <span class="num">87</span>
@@ -490,6 +490,7 @@
         <article class="brief-card status-open">
           <h3>ZeroTier was broken into, and customers are told to rebuild their networks and reset MFA</h3>
           <p>ZeroTier, the virtual networking service many small shops and IT providers use to connect offices, servers and remote devices without opening firewall ports, disclosed on December 25 that an intruder had unauthorized access to its systems between December 18 and 22. It detected the activity on December 21. Preliminary findings say the access reached ZeroTier internal network, databases and limited billing data, and possibly code repositories. Four services were affected: the Legacy Central Dashboard, the New Central Dashboard, the Controller Pool and Identity Management. The central risk is the keys for network controllers ZeroTier hosts for customers. Those keys decide which devices may join a network and what its settings are. ZeroTier says the attacker could have accessed the hosted controller keys, that it cannot confirm whether that happened, and that it has no evidence the keys were taken or used to change a customer network. It also says traffic through ZeroTier networks is end to end encrypted and cannot be read by ZeroTier or by devices outside the network. ZeroTier says it rotated its own credentials and security keys, patched the vulnerabilities involved, deployed new servers and increased monitoring, and that networks created after the notice run on new controller keys and are unaffected. It has not said how the intruder got in, who it was, or how many customers are affected, and the investigation is still open.</p>
+          <p><strong>Update, December 26:</strong> ZeroTier said initial root cause analysis points to a previously unknown zero day vulnerability in the Legacy Central codebase, and that the flaw is now patched. It said the continuing investigation has not identified evidence of further impact beyond the first disclosure. It also narrowed who needs to act: self hosted controllers are unaffected because ZeroTier never held their keys, and its root servers, ZeroTier Quantum, and the ZeroTier One software and protocol were not affected. ZeroTier said this was not a supply chain attack on ZeroTier One. It raised network limits so customers can run old and new networks side by side while they move devices. The advice for ZeroTier Central networks is unchanged: create new networks, move every device, retire the old networks, and reset multifactor authentication.</p>
           <p class="do"><strong>Why it matters:</strong> this is not a password reset notice. If hosted controller keys were copied, changing settings on an old network does not remove the risk, because the old network stays tied to the old keys. If your business or your IT provider uses ZeroTier Central, create new networks, move every device to them, and then retire the old networks. Reset multifactor authentication on the ZeroTier account, or turn it on if it was never enabled, and check the account for devices, administrators and network settings you do not recognize. Go to ZeroTier directly rather than through a link in an email, because breach notices are prime phishing material.</p>
           <p>Sources: <a href="https://status.zerotier.com/posts/details/PEAUZTB">ZeroTier security notice</a>, <a href="https://cyberinsider.com/zerotier-data-breach-network-security/">CyberInsider</a></p>
         </article>
@@ -1123,7 +1124,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 26, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 27, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
