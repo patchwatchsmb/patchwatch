@@ -419,10 +419,10 @@
         </p>
         <h1>What got hacked this week</h1>
         <p class="tagline">Breaches and malware campaigns that hit small businesses and the tools they rely on, in plain English.</p>
-        <p class="updated">Week of November 9, 2026 · Updated December 27, 2026</p>
+        <p class="updated">Week of November 9, 2026 · Updated December 28, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">87</span>
+            <span class="num">90</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -465,6 +465,27 @@
           <h2 id="hacked-h">This week</h2>
           <p>Week of November 9, 2026. Details change fast, so check the source link on any story before you act on it.</p>
         </div>
+
+        <article class="brief-card status-open">
+          <h3>Public Halo2Shell exploit gives anyone control of HaloPSA servers, and attackers are already using it</h3>
+          <p>On December 27, researcher Sean Bales published Halo2Shell, a working exploit chain with public proof of concept code that runs code on HaloPSA servers with no login. HaloPSA is the ticketing and professional services automation platform many managed service providers and internal IT teams use for service desks, billing and client work, and it stores the credentials its integrations need. The chain starts with an unauthenticated request to the ticket creation endpoint, runs attacker controlled SQL, creates an administrator API key, and can reset an administrator password and run programs as SYSTEM on the Windows server. Halo took every hosted instance offline on December 27, patched them, and brought them back online on December 28, and it released fixed self hosted versions, stable 2.250.115 and beta 2.264.9. No CVE number has been assigned. On December 28, Huntress saw active exploitation against one organization that had not yet applied the fix, with 223 exploit requests from three addresses, and contained the attack before it escalated.</p>
+          <p class="do"><strong>Why it matters:</strong> a compromised HaloPSA server can expose the Microsoft 365, remote management and documentation credentials an IT provider uses to reach every client it serves, including small businesses that never see the ticketing system. If your IT provider uses HaloPSA, ask whether it is self hosted and whether the fixed version is installed. Self hosted operators should take the server offline until patched, preserve logs, and check for API applications they did not create, especially names starting with HALOPSA-OP, and for changed administrator passwords. Treat unexpected password reset or payment requests from the ticketing system with caution and confirm them by phone.</p>
+          <p>Sources: <a href="https://www.huntress.com/blog/halo2shell-halopsa">Huntress research</a>, <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html">The Hacker News</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Mistral AI says an intruder got into Vibe work sandboxes, so rotate any secrets that were in them</h3>
+          <p>Mistral AI began emailing affected customers on December 24 after confirming that an unidentified third party accessed a limited number of Vibe sandboxes created on November 3 and 4, 2026. The sandboxes are the temporary cloud workspaces Vibe Code and Vibe Work use to run tasks, read files and work with code. Only sandboxes active during the attack could be reached, and Mistral says information shared with Vibe after November 4 is not affected. Mistral cannot confirm exactly what was in each sandbox or what was copied. Depending on use, that may include source code from GitHub repositories, uploaded files, session content and history, and any passwords, API keys or tokens stored in the environment. Mistral says the access was contained within hours, stolen credentials were revoked, affected sandboxes were decommissioned, and affected customers are being notified directly. It has not said how many customers are affected or how the intruder got in.</p>
+          <p class="do"><strong>Why it matters:</strong> a copied API key or password keeps working after the sandbox is deleted, and it can open systems far beyond Mistral. If anyone on your team used Vibe Code or Vibe Work on November 3 or 4, or got the December 24 email, revoke and replace every secret that may have been in that work, review GitHub access and recent branches or commits, and check connected accounts for unusual activity. Going forward, keep production secrets out of AI sandboxes and use limited test credentials where you can.</p>
+          <p>Sources: <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">BleepingComputer</a></p>
+        </article>
+
+        <article class="brief-card status-open">
+          <h3>Critical ActiveMQ flaw lets anyone run code on brokers with WebSockets enabled, and older configs turn it on</h3>
+          <p>Apache disclosed over the weekend a critical flaw in ActiveMQ Classic, the message broker bundled into many business applications, tracked as CVE-2026-149118. An unauthenticated attacker can run code with the broker process privileges on any installation that keeps a WebSocket connector enabled and reachable, because a crafted connection request makes the broker load attacker controlled configuration before it checks who is connecting. Passwords and access rules do not stop it. Affected versions are 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0, and fixed releases 5.19.13 and 6.4.1 are out. Apache says WebSocket transport is disabled by default in the standard configuration, but older shipped configurations through 5.19.6 and 6.2.5 enabled it on port 61614, and an administrator who kept an old configuration file through upgrades can still have it on. No attacks exploiting the flaw had been reported as of December 28, and it is not in the CISA Known Exploited Vulnerabilities catalog.</p>
+          <p class="do"><strong>Why it matters:</strong> small businesses often run ActiveMQ without knowing it, inside vendor software, so the version number alone does not tell you whether you are exposed. Ask any vendor whose product uses ActiveMQ whether the fixed version is in place and whether a WebSocket connector is enabled. If you run it yourself, upgrade to 5.19.13 or 6.4.1, and until then disable any unneeded WS or WSS connector or restrict which clients can reach it.</p>
+          <p>Sources: <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html">The Hacker News</a></p>
+        </article>
 
         <article class="brief-card status-open">
           <h3>Attackers broke into email marketing service CleverReach and took password hashes, DKIM keys and API tokens</h3>
@@ -1124,7 +1145,7 @@
     <footer>
       <div class="wrap">
         <p class="sources"><strong>Data sources:</strong> BleepingComputer · The Hacker News · Notion security advisories · SOCRadar · Safeguard · CISA</p>
-        <p>Updated December 27, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
+        <p>Updated December 28, 2026. PatchWatch is informational only, not security advice for your specific business. When in doubt, ask your IT provider what applies to your setup.</p>
       </div>
     </footer>
     <script>
