@@ -422,7 +422,7 @@
         <p class="updated">Week of November 9, 2026 · Updated December 29, 2026</p>
         <div class="stats">
           <div class="stat">
-            <span class="num">94</span>
+            <span class="num">95</span>
             <span class="lbl">stories small businesses should know about this week</span>
           </div>
           <div class="stat">
@@ -467,6 +467,13 @@
         </div>
 
 <article class="brief-card status-open">
+          <h3>Unpatched Windows SMB signing flaw can let an interceptor forge file sharing traffic, and Italy reports active exploitation</h3>
+          <p>Microsoft published advisory ADV260003 on December 23 for CVE-2026-126983, a flaw in SMB 3.1.1 signing, the protection Windows uses to keep shared folder traffic from being changed in transit. When a session negotiates the AES-GMAC signing method and adds another connection, the same one time value can be reused with the same key. An attacker who can intercept that traffic can then forge validly signed requests and responses and read, change or delete any files the signed in user can reach, without an account on the server. Microsoft lists Windows 11 versions 23H2 through 26H2 and Windows Server 2022 and 2025, including Server Core, and rates the flaw 7.4 out of 10. There is no Windows update yet and Microsoft has given no release date. Samba, the file sharing software used on Linux servers and many storage devices, fixed the same protocol flaw on December 10 in versions 4.23.14, 4.24.10 and 4.25.3. On December 26, Italy national CSIRT reported active exploitation in network traffic. Microsoft advisory still lists the flaw as not exploited, so the exploitation reports do not agree yet.</p>
+          <p class="do"><strong>Why it matters:</strong> this hits the file shares small businesses use every day, and turning signing on does not protect a session that negotiates AES-GMAC. Until Microsoft ships the update, apply one of its three workarounds: require SMB encryption, remove AES-GMAC from the signing algorithm order, or disable SMB Multichannel. Check for SMB over RDMA first. On those systems, use only required SMB encryption, because removing AES-GMAC can crash Windows with Bug Check 0x27 and disabling Multichannel breaks SMB Direct. Keep port 445 inside trusted networks, update Samba systems and storage devices, and ask storage vendors whether their SMB implementation is affected. Do not turn SMB signing off.</p>
+          <p>Sources: <a href="https://forethreat.com/news/windows-smb-signing-aes-gmac-nonce-reuse-cve-2026-126983/">ForeThreat report on the CSIRT Italia alert</a>, <a href="https://tsnmedia.org/smb-aes-gmac-nonce-reuse/">TSN report on Microsoft advisory ADV260003</a></p>
+        </article>
+
+        <article class="brief-card status-open">
           <h3>Critical Laravel Livewire flaw lets anyone run PHP code on sites with a paginated component</h3>
           <p>Livewire released version 4.4.14 on December 29 to fix a critical flaw, tracked as GHSA-cj62-77f8-5j8p, with no CVE number assigned yet. Livewire is the full stack framework many Laravel business sites and admin panels use for interactive pages. Versions 4.3.2 through 4.4.13 let an unauthenticated attacker get the server to sign crafted data that Livewire later trusted as type information during a component update, which let the attacker create objects of arbitrary classes. Using classes that ship with Laravel, that can expose the application key and configuration, read database records, and run arbitrary PHP code on the server. An app is affected if an attacker can reach any Livewire component that uses the WithPagination trait, including components behind open registration, and no other special configuration is required. Livewire 3.x and 4.0.0 through 4.3.1 are not affected. The advisory does not say the flaw has been exploited, and there is no workaround other than updating.</p>
           <p class="do"><strong>Why it matters:</strong> small business Laravel sites are often built by an outside developer and then left running, so the owner may not know Livewire is in there at all. Ask whoever maintains your site to check the installed Livewire version on the server, update to 4.4.14 or later, and confirm the deployed lock file really contains the fixed version. If the site may have been targeted before the update, rotate the application key and every credential in the configuration, including database, mail and third party service keys.</p>
