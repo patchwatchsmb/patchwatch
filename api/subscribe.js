@@ -1,8 +1,10 @@
 // PatchWatch newsletter signup endpoint (Vercel serverless function).
-// Receives a signup from the site form, emails a notification to the
+// Receives a signup from the site form, adds the subscriber to the
+// Resend audience (the stored list), emails a notification to the
 // PatchWatch inbox, and sends the subscriber the approved welcome email.
-// The Resend API key lives in the RESEND_API_KEY environment variable
-// (Vercel project settings), never in this file.
+// Keys live in Vercel environment variables, never in this file:
+// RESEND_API_KEY (sending), RESEND_FULL_API_KEY (full access, audience),
+// RESEND_AUDIENCE_ID (the PatchWatch audience).
 
 const RESEND_URL = "https://api.resend.com/emails";
 const FROM = "PatchWatch SMB <hello@patchwatchsmb.com>";
@@ -37,6 +39,34 @@ async function sendEmail(apiKey, payload) {
     throw new Error("Resend send failed (" + res.status + "): " + detail);
   }
   return res.json().catch(() => ({}));
+}
+
+// Add the subscriber to the Resend audience so the list is stored,
+// not just emailed as a notification. Non-fatal: a failure here is
+// logged and flagged in the notification, never blocks the signup.
+async function addToAudience(email) {
+  const fullKey = process.env.RESEND_FULL_API_KEY;
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  if (!fullKey || !audienceId) {
+    return "not configured";
+  }
+  const res = await fetch(
+    "https://api.resend.com/audiences/" + audienceId + "/contacts",
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + fullKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: email, unsubscribed: false }),
+    }
+  );
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    console.error("Audience add failed (" + res.status + "): " + detail);
+    return "failed (" + res.status + ")";
+  }
+  return "stored";
 }
 
 module.exports = async function handler(req, res) {
@@ -76,6 +106,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    // Store the subscriber in the Resend audience first.
+    const stored = await addToAudience(email).catch(() => "failed");
+
     // Notification to the PatchWatch inbox.
     await sendEmail(apiKey, {
       from: FROM,
@@ -86,7 +119,9 @@ module.exports = async function handler(req, res) {
         email +
         "\nTime: " +
         new Date().toISOString() +
-        "\nSource: patchwatchsmb.com newsletter form",
+        "\nSource: patchwatchsmb.com newsletter form" +
+        "\nAudience: " +
+        stored,
     });
 
     // Welcome email to the subscriber (wording approved 2026-11-04).
